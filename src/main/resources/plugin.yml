@@ -1,0 +1,9 @@
+name: PalaDrillSpigot
+version: '${project.version}'
+main: fr.paladrillspigot.PalaDrillSpigot
+
+commands:
+  cape:
+    description: Change your cape !
+    usage: /<command>
+    permission: paladrillspigot.cape
