@@ -17,7 +17,8 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("gm2").setExecutor(new Gm2Command());
         getCommand("gm3").setExecutor(new Gm3Command());
         getCommand("ecls").setExecutor(new EclCommand());
-
+        getCommand("minage").setExecutor(new MinageCommand());
+        getCommand("faction").setExecutor(new FactionCommand());
     }
     @Override
     public void onDisable() {

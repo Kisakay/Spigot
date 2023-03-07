@@ -22,9 +22,9 @@ public class Gm3Command implements CommandExecutor {
             return true;
         }
         Player player = (Player) sender;
-        player.sendMessage(globalPrefix + ChatColor.RED + " You are now in CREATIVE's Gamemode");
+        player.sendMessage(globalPrefix + ChatColor.RED + " You are now in SPECTATOR's Gamemode");
 
-        player.setGameMode(GameMode.CREATIVE);
+        player.setGameMode(GameMode.SPECTATOR);
         return true;
     }
 }

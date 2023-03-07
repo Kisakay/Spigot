@@ -32,7 +32,6 @@ public class EclCommand implements CommandExecutor {
         for (PotionEffect effect : player.getActivePotionEffects()) {
             player.removePotionEffect(effect.getType());
         }
-        player.setGameMode(GameMode.SURVIVAL);
         return true;
     }
 }
