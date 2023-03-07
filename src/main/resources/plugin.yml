@@ -7,3 +7,27 @@ commands:
     description: Change your cape !
     usage: /<command>
     permission: paladrillspigot.cape
+  vision:
+    description: Change your vison !
+    usage: /<command>
+    permission: paladrillspigot.vision
+  gm0:
+    description: gamemode survival !
+    usage: /<command>
+    permission: paladrillspigot.gm0
+  gm1:
+    description: gamemode creative !
+    usage: /<command>
+    permission: paladrillspigot.gm1
+  gm2:
+    description: gamemode adventure !
+    usage: /<command>
+    permission: paladrillspigot.gm2
+  gm3:
+    description: gamemode spectator !
+    usage: /<command>
+    permission: paladrillspigot.gm3
+  ecls:
+    description: clear all efects !
+    usage: /<command>
+    permission: paladrillspigot.ecls

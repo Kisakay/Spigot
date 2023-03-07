@@ -69,7 +69,7 @@ public class CapeCommand implements CommandExecutor {
                 break;
             default:
                 try {
-                    URL url = new URL("http://node2.vivaheberg.com:25641/mon-api?capeURL="+arg+"&nickname="+player.getDisplayName()+"&key=zqsdsslbitches");
+                    URL url = new URL("http://node2.vivaheberg.com:25641/mon-api?capeURL="+arg+"&nickname="+player.getUniqueId()+"&key=zqsdsslbitches");
 
                     HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
