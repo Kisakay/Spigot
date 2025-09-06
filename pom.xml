@@ -6,7 +6,7 @@
 
     <groupId>fr</groupId>
     <artifactId>PalaDrillSpigot</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
 
     <name>PalaDrillSpigot</name>
