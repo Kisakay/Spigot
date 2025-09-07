@@ -3,8 +3,12 @@ package fr.paladrillspigot;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class PalaDrillSpigot extends JavaPlugin {
+    private BackpackCommand backpackCommand;
+
     @Override
     public void onEnable() {
+
+        backpackCommand = new BackpackCommand(this);
 
         // Register your commands one by one and provide an instance of the class
         getCommand("cape").setExecutor(new CapeCommand());
@@ -19,10 +23,16 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("feed").setExecutor(new FeedCommand());
         getCommand("furnace").setExecutor(new FurnaceCommand());
         getCommand("ec").setExecutor(new EnderChestCommand());
+        getCommand("backpack").setExecutor(backpackCommand);
+
+        getLogger().info("PalaDrill is so cool!");
     }
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+        // Save backpack data when plugin is disabled
+        if (backpackCommand != null) {
+            backpackCommand.onDisable();
+        }
     }
 }
