@@ -111,3 +111,7 @@ buildNumber.properties
 
 # Common working directory
 run/
+server/logs
+server/*.json
+server/world
+server/world_the_end
