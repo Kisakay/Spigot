@@ -4,11 +4,16 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class PalaDrillSpigot extends JavaPlugin {
     private BackpackCommand backpackCommand;
+    private RandomTeleportCommand rtpCommand;
+    private ConfigManager configManager;
 
     @Override
     public void onEnable() {
+        configManager = new ConfigManager(this);
+        configManager.initializeConfig();
 
         backpackCommand = new BackpackCommand(this);
+        rtpCommand = new RandomTeleportCommand(this);
 
         // Register your commands one by one and provide an instance of the class
         getCommand("cape").setExecutor(new CapeCommand());
@@ -24,7 +29,8 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("furnace").setExecutor(new FurnaceCommand());
         getCommand("ec").setExecutor(new EnderChestCommand());
         getCommand("backpack").setExecutor(backpackCommand);
-
+        getCommand("rtp").setExecutor(rtpCommand);
+        
         getLogger().info("PalaDrill is so cool!");
     }
 

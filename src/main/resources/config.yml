@@ -1,0 +1,10 @@
+rtp:
+  enabled: true
+  allowed-worlds:
+    - world
+    - world_nether
+    - world_the_end
+  max-radius: 5000
+  min-radius: 100
+  max-attempts: 10
+  cooldown: 300
