@@ -2,6 +2,22 @@ package fr.paladrillspigot;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
+import fr.paladrillspigot.commands.BackpackCommand;
+import fr.paladrillspigot.commands.CapeCommand;
+import fr.paladrillspigot.commands.EclCommand;
+import fr.paladrillspigot.commands.EnderChestCommand;
+import fr.paladrillspigot.commands.FactionCommand;
+import fr.paladrillspigot.commands.FeedCommand;
+import fr.paladrillspigot.commands.FurnaceCommand;
+import fr.paladrillspigot.commands.Gm0Command;
+import fr.paladrillspigot.commands.Gm1Command;
+import fr.paladrillspigot.commands.Gm2Command;
+import fr.paladrillspigot.commands.Gm3Command;
+import fr.paladrillspigot.commands.HealCommand;
+import fr.paladrillspigot.commands.MinageCommand;
+import fr.paladrillspigot.commands.RandomTeleportCommand;
+import fr.paladrillspigot.commands.VisionCommand;
+
 public final class PalaDrillSpigot extends JavaPlugin {
     private BackpackCommand backpackCommand;
     private RandomTeleportCommand rtpCommand;
@@ -30,6 +46,7 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("ec").setExecutor(new EnderChestCommand());
         getCommand("backpack").setExecutor(backpackCommand);
         getCommand("rtp").setExecutor(rtpCommand);
+        getCommand("heal").setExecutor(new HealCommand());
         
         getLogger().info("PalaDrill is so cool!");
     }

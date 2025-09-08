@@ -1,4 +1,4 @@
-package fr.paladrillspigot;
+package fr.paladrillspigot.commands;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;

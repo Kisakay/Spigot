@@ -1,4 +1,4 @@
-package fr.paladrillspigot;
+package fr.paladrillspigot.commands;
 
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -7,7 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.GameMode;
 
-public class Gm0Command implements CommandExecutor {
+public class Gm1Command implements CommandExecutor {
     public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -16,9 +16,9 @@ public class Gm0Command implements CommandExecutor {
             return true;
         }
         Player player = (Player) sender;
-        player.sendMessage(globalPrefix + ChatColor.RED + " You are now in SURVIVAL's Gamemode");
+        player.sendMessage(globalPrefix + ChatColor.RED + " You are now in CREATIVE's Gamemode");
 
-        player.setGameMode(GameMode.SURVIVAL);
+        player.setGameMode(GameMode.CREATIVE);
         return true;
     }
 }
