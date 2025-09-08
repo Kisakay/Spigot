@@ -4,6 +4,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import fr.paladrillspigot.commands.BackpackCommand;
 import fr.paladrillspigot.commands.CapeCommand;
+import fr.paladrillspigot.commands.DayCommand;
 import fr.paladrillspigot.commands.EclCommand;
 import fr.paladrillspigot.commands.EnderChestCommand;
 import fr.paladrillspigot.commands.FactionCommand;
@@ -15,6 +16,7 @@ import fr.paladrillspigot.commands.Gm2Command;
 import fr.paladrillspigot.commands.Gm3Command;
 import fr.paladrillspigot.commands.HealCommand;
 import fr.paladrillspigot.commands.MinageCommand;
+import fr.paladrillspigot.commands.NightCommand;
 import fr.paladrillspigot.commands.PaladrillCommand;
 import fr.paladrillspigot.commands.RandomTeleportCommand;
 import fr.paladrillspigot.commands.VisionCommand;
@@ -64,6 +66,9 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("rtp").setExecutor(rtpCommand);
         getCommand("heal").setExecutor(new HealCommand());
         getCommand("paladrill").setExecutor(new PaladrillCommand(null, configManager));
+        getCommand("day").setExecutor(new DayCommand());
+        getCommand("night").setExecutor(new NightCommand());
+
     }
 
     /**
