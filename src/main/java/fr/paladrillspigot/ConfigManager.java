@@ -1,8 +1,8 @@
 package fr.paladrillspigot;
 
 import org.bukkit.plugin.java.JavaPlugin;
-
 import java.util.Arrays;
+import java.util.List;
 
 public class ConfigManager {
     
@@ -34,7 +34,7 @@ public class ConfigManager {
         // Allowed worlds for random teleport
         plugin.getConfig().set("rtp.allowed-worlds", Arrays.asList(
             "world",
-            "world_nether",
+            "world_nether", 
             "world_the_end"
         ));
         
@@ -64,10 +64,72 @@ public class ConfigManager {
     }
     
     /**
+     * Get maximum radius for RTP
+     */
+    public int getMaxRadius() {
+        return plugin.getConfig().getInt("rtp.max-radius", 5000);
+    }
+    
+    /**
+     * Get minimum radius for RTP
+     */
+    public int getMinRadius() {
+        return plugin.getConfig().getInt("rtp.min-radius", 100);
+    }
+    
+    /**
+     * Get maximum attempts to find safe location
+     */
+    public int getMaxAttempts() {
+        return plugin.getConfig().getInt("rtp.max-attempts", 10);
+    }
+    
+    /**
+     * Get list of allowed worlds for RTP
+     */
+    public List<String> getAllowedWorlds() {
+        return plugin.getConfig().getStringList("rtp.allowed-worlds");
+    }
+    
+    /**
      * Reload configuration from file
      */
     public void reloadConfig() {
+        // Reload the configuration from disk
         plugin.reloadConfig();
-        plugin.getLogger().info("Configuration reloaded!");
+        
+        // Validate configuration after reload
+        validateConfig();
+        
+        plugin.getLogger().info("Configuration reloaded successfully!");
+    }
+    
+    /**
+     * Validate configuration values after reload
+     */
+    private void validateConfig() {
+        // Check if essential config sections exist, if not recreate them
+        if (!plugin.getConfig().contains("rtp")) {
+            plugin.getLogger().warning("RTP configuration section missing, recreating with defaults...");
+            setupDefaultRTPConfig();
+            plugin.saveConfig();
+        }
+        
+        // Validate numeric values
+        if (getMaxRadius() < getMinRadius()) {
+            plugin.getLogger().warning("Max radius is smaller than min radius! Check your configuration.");
+        }
+        
+        if (getMaxAttempts() <= 0) {
+            plugin.getLogger().warning("Max attempts must be greater than 0! Using default value.");
+        }
+    }
+    
+    /**
+     * Save current configuration to file
+     */
+    public void saveConfig() {
+        plugin.saveConfig();
+        plugin.getLogger().info("Configuration saved!");
     }
 }

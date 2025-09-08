@@ -15,6 +15,7 @@ import fr.paladrillspigot.commands.Gm2Command;
 import fr.paladrillspigot.commands.Gm3Command;
 import fr.paladrillspigot.commands.HealCommand;
 import fr.paladrillspigot.commands.MinageCommand;
+import fr.paladrillspigot.commands.PaladrillCommand;
 import fr.paladrillspigot.commands.RandomTeleportCommand;
 import fr.paladrillspigot.commands.VisionCommand;
 
@@ -31,6 +32,21 @@ public final class PalaDrillSpigot extends JavaPlugin {
         backpackCommand = new BackpackCommand(this);
         rtpCommand = new RandomTeleportCommand(this);
 
+        // Register commands
+        registerCommands();
+
+        getLogger().info("PalaDrill is so cool!");
+    }
+
+    @Override
+    public void onDisable() {
+        // Save backpack data when plugin is disabled
+        if (backpackCommand != null) {
+            backpackCommand.onDisable();
+        }
+    }
+
+    private void registerCommands() {
         // Register your commands one by one and provide an instance of the class
         getCommand("cape").setExecutor(new CapeCommand());
         getCommand("vision").setExecutor(new VisionCommand());
@@ -47,15 +63,13 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("backpack").setExecutor(backpackCommand);
         getCommand("rtp").setExecutor(rtpCommand);
         getCommand("heal").setExecutor(new HealCommand());
-        
-        getLogger().info("PalaDrill is so cool!");
+        getCommand("paladrill").setExecutor(new PaladrillCommand(null, configManager));
     }
 
-    @Override
-    public void onDisable() {
-        // Save backpack data when plugin is disabled
-        if (backpackCommand != null) {
-            backpackCommand.onDisable();
-        }
+    /**
+     * Get the config manager instance
+     */
+    public ConfigManager getConfigManager() {
+        return configManager;
     }
 }

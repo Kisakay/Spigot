@@ -63,3 +63,7 @@ commands:
     description: Heal yourself
     usage: /<command>
     permission: paladrillspigot.heal
+  paladrill:
+    description: PalaDrill related command
+    usage: /<command>
+    permission: paladrillspigot.paladrill
