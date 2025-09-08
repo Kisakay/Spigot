@@ -42,8 +42,8 @@ public class CapeCommand implements CommandExecutor {
                         + "/cape https://url-of-cape-with-optfine-format.gif : Need to be the exact syntax\n"
                         + ChatColor.GOLD + "Any troubles ? Contact Staff\n"
                         + ChatColor.GOLD + "How to make your own cape ? \n" 
-                        + ChatColor.BLUE + "https://autocape.app/   Use this website to make your own cape"
-                        + ChatColor.GRAY + "After created your cape, copy the image url link and paste it here"
+                        + ChatColor.BLUE + "https://autocape.app/   Use this website to make your own cape \n"
+                        + ChatColor.GRAY + "After created your cape, copy the image url link and paste it here\n"
                         + ChatColor.DARK_GREEN + "========================");
                 break;
 
