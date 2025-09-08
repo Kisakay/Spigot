@@ -1,5 +1,5 @@
 {
-    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.updateBuildConfiguration": "automatic",
     "yaml.schemas": {
         "https://www.schemastore.org/bukkit-plugin.json": "file:///home/kisakay/Documents/PallaDrill/PalaDrillSpigot/src/main/resources/plugin.yml"
     }
