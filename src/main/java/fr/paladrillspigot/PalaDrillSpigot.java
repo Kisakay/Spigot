@@ -15,6 +15,7 @@ import fr.paladrillspigot.commands.Gm1Command;
 import fr.paladrillspigot.commands.Gm2Command;
 import fr.paladrillspigot.commands.Gm3Command;
 import fr.paladrillspigot.commands.HealCommand;
+import fr.paladrillspigot.commands.InvSeeAdvancedCommand;
 import fr.paladrillspigot.commands.MinageCommand;
 import fr.paladrillspigot.commands.NightCommand;
 import fr.paladrillspigot.commands.PaladrillCommand;
@@ -68,6 +69,7 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("paladrill").setExecutor(new PaladrillCommand(null, configManager));
         getCommand("day").setExecutor(new DayCommand());
         getCommand("night").setExecutor(new NightCommand());
+        getCommand("invsee").setExecutor(new InvSeeAdvancedCommand());
 
     }
 

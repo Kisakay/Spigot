@@ -75,3 +75,8 @@ commands:
     description: Put the day
     usage: /<command>
     permission: paladrillspigot.day
+  invsee:
+    description: View other players' inventories
+    usage: /invsee <player>
+    aliases: [inv, openinv]
+    permission: paladrill.invsee
