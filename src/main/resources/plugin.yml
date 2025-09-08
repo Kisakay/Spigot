@@ -80,3 +80,23 @@ commands:
     usage: /invsee <player>
     aliases: [inv, openinv]
     permission: paladrill.invsee
+  speed:
+    description: Allows changing movement speed
+    usage: /<command>
+    permission: paladrill.speed
+  rocket:
+    description: Allows using rocket command
+    usage: /<command>
+    permission: paladrill.rocket
+  trash:
+    description: Allows using trash command
+    usage: /<command>
+    permission: paladrill.trash
+  repair:
+    description: Allows repairing items
+    usage: /<command>
+    permission: paladrill.repair
+  fly:
+    description: Allows toggling flight
+    usage: /<command>
+    permission: paladrill.fly

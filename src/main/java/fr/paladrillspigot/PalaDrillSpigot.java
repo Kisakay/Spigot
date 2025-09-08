@@ -20,6 +20,11 @@ import fr.paladrillspigot.commands.MinageCommand;
 import fr.paladrillspigot.commands.NightCommand;
 import fr.paladrillspigot.commands.PaladrillCommand;
 import fr.paladrillspigot.commands.RandomTeleportCommand;
+import fr.paladrillspigot.commands.RepairCommand;
+import fr.paladrillspigot.commands.RocketCommand;
+import fr.paladrillspigot.commands.SpeedCommand;
+import fr.paladrillspigot.commands.TrashCommand;
+import fr.paladrillspigot.commands.FlyCommand;
 import fr.paladrillspigot.commands.VisionCommand;
 
 public final class PalaDrillSpigot extends JavaPlugin {
@@ -70,7 +75,11 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("day").setExecutor(new DayCommand());
         getCommand("night").setExecutor(new NightCommand());
         getCommand("invsee").setExecutor(new InvSeeAdvancedCommand());
-
+        getCommand("fly").setExecutor(new FlyCommand());
+        getCommand("rocket").setExecutor(new RocketCommand());
+        getCommand("speed").setExecutor(new SpeedCommand());
+        getCommand("trash").setExecutor(new TrashCommand());
+        getCommand("repair").setExecutor(new RepairCommand());
     }
 
     /**
