@@ -67,3 +67,11 @@ commands:
     description: PalaDrill related command
     usage: /<command>
     permission: paladrillspigot.paladrill
+  night:
+    description: Put the night
+    usage: /<command>
+    permission: paladrillspigot.night
+  day:
+    description: Put the day
+    usage: /<command>
+    permission: paladrillspigot.day

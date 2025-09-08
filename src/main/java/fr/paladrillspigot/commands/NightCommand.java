@@ -1,0 +1,35 @@
+package fr.paladrillspigot.commands;
+
+import org.bukkit.ChatColor;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+public class NightCommand implements CommandExecutor {
+    
+    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
+    
+    @Override
+    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        // Check if sender is a player
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be used by players!");
+            return true;
+        }
+        
+        Player player = (Player) sender;
+        
+        // Check permission
+        if (!player.hasPermission("paladrill.night")) {
+            player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to use this command!");
+            return true;
+        }
+        
+        // Set time to night (18000 ticks = night)
+        player.getWorld().setTime(18000);
+        player.sendMessage(globalPrefix + ChatColor.GREEN + " Time set to night!");
+        
+        return true;
+    }
+}
