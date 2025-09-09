@@ -100,3 +100,11 @@ commands:
     description: Allows toggling flight
     usage: /<command>
     permission: paladrill.fly
+  rain:
+    description: Changes the weather to the rain
+    usage: /<command>
+    permission: paladrill.rain
+  sun:
+    description: make the weather clear
+    usage: /<command>
+    permission: paladrill.sun

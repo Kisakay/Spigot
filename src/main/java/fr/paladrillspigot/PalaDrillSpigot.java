@@ -19,10 +19,12 @@ import fr.paladrillspigot.commands.InvSeeAdvancedCommand;
 import fr.paladrillspigot.commands.MinageCommand;
 import fr.paladrillspigot.commands.NightCommand;
 import fr.paladrillspigot.commands.PaladrillCommand;
+import fr.paladrillspigot.commands.RainCommand;
 import fr.paladrillspigot.commands.RandomTeleportCommand;
 import fr.paladrillspigot.commands.RepairCommand;
 import fr.paladrillspigot.commands.RocketCommand;
 import fr.paladrillspigot.commands.SpeedCommand;
+import fr.paladrillspigot.commands.SunCommand;
 import fr.paladrillspigot.commands.TrashCommand;
 import fr.paladrillspigot.commands.FlyCommand;
 import fr.paladrillspigot.commands.VisionCommand;
@@ -80,6 +82,8 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("speed").setExecutor(new SpeedCommand());
         getCommand("trash").setExecutor(new TrashCommand());
         getCommand("repair").setExecutor(new RepairCommand());
+        getCommand("rain").setExecutor(new RainCommand());
+        getCommand("sun").setExecutor(new SunCommand());
     }
 
     /**
