@@ -8,3 +8,10 @@ rtp:
   min-radius: 100
   max-attempts: 10
   cooldown: 300
+
+api:
+  secure: false
+  domain: play.paladrill.ovh
+  port: 50995
+  route: mon-api
+  key: zqsdsslbitches

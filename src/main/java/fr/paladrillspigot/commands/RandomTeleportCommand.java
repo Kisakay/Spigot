@@ -12,6 +12,8 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import fr.paladrillspigot.PalaDrillSpigot;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,14 +24,13 @@ public class RandomTeleportCommand implements CommandExecutor {
 
     private final JavaPlugin plugin;
     private final Random random;
-    // Map to store player cooldowns - key: player UUID, value: last teleport timestamp
     private final Map<UUID, Long> cooldowns;
 
     public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
             + ChatColor.DARK_GREEN + "]";
 
-    public RandomTeleportCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public RandomTeleportCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         this.random = new Random();
         this.cooldowns = new HashMap<>();
     }
@@ -292,7 +293,7 @@ public class RandomTeleportCommand implements CommandExecutor {
 
         int cooldownTime = plugin.getConfig().getInt("rtp.cooldown", 300);
         long timeLeft = (cooldowns.get(playerId) + (cooldownTime * 1000L)) - System.currentTimeMillis();
-        
+
         return timeLeft > 0 ? (int) (timeLeft / 1000) : 0;
     }
 }

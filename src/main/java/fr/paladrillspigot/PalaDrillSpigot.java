@@ -1,48 +1,23 @@
 package fr.paladrillspigot;
 
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import fr.paladrillspigot.commands.BackpackCommand;
-import fr.paladrillspigot.commands.CapeCommand;
-import fr.paladrillspigot.commands.DayCommand;
-import fr.paladrillspigot.commands.EclCommand;
-import fr.paladrillspigot.commands.EnderChestCommand;
-import fr.paladrillspigot.commands.FactionCommand;
-import fr.paladrillspigot.commands.FeedCommand;
-import fr.paladrillspigot.commands.FurnaceCommand;
-import fr.paladrillspigot.commands.Gm0Command;
-import fr.paladrillspigot.commands.Gm1Command;
-import fr.paladrillspigot.commands.Gm2Command;
-import fr.paladrillspigot.commands.Gm3Command;
-import fr.paladrillspigot.commands.HealCommand;
-import fr.paladrillspigot.commands.InvSeeAdvancedCommand;
-import fr.paladrillspigot.commands.MinageCommand;
-import fr.paladrillspigot.commands.NightCommand;
-import fr.paladrillspigot.commands.PaladrillCommand;
-import fr.paladrillspigot.commands.RainCommand;
-import fr.paladrillspigot.commands.RandomTeleportCommand;
-import fr.paladrillspigot.commands.RepairCommand;
-import fr.paladrillspigot.commands.RocketCommand;
-import fr.paladrillspigot.commands.SpeedCommand;
-import fr.paladrillspigot.commands.SunCommand;
-import fr.paladrillspigot.commands.TrashCommand;
-import fr.paladrillspigot.commands.FlyCommand;
-import fr.paladrillspigot.commands.VisionCommand;
+import fr.paladrillspigot.commands.*;
 
 public final class PalaDrillSpigot extends JavaPlugin {
+    private static PalaDrillSpigot instance;
     private BackpackCommand backpackCommand;
-    private RandomTeleportCommand rtpCommand;
-    private ConfigManager configManager;
 
     @Override
     public void onEnable() {
-        configManager = new ConfigManager(this);
-        configManager.initializeConfig();
+        instance = this;
 
-        backpackCommand = new BackpackCommand(this);
-        rtpCommand = new RandomTeleportCommand(this);
+        // Sauvegarde la config par défaut depuis le JAR
+        saveDefaultConfig();
 
-        // Register commands
+        backpackCommand = new BackpackCommand();
+
         registerCommands();
 
         getLogger().info("PalaDrill is so cool!");
@@ -50,14 +25,13 @@ public final class PalaDrillSpigot extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        // Save backpack data when plugin is disabled
         if (backpackCommand != null) {
             backpackCommand.onDisable();
         }
+        instance = null;
     }
 
     private void registerCommands() {
-        // Register your commands one by one and provide an instance of the class
         getCommand("cape").setExecutor(new CapeCommand());
         getCommand("vision").setExecutor(new VisionCommand());
         getCommand("gm0").setExecutor(new Gm0Command());
@@ -71,9 +45,9 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("furnace").setExecutor(new FurnaceCommand());
         getCommand("ec").setExecutor(new EnderChestCommand());
         getCommand("backpack").setExecutor(backpackCommand);
-        getCommand("rtp").setExecutor(rtpCommand);
+        getCommand("rtp").setExecutor(new RandomTeleportCommand());
         getCommand("heal").setExecutor(new HealCommand());
-        getCommand("paladrill").setExecutor(new PaladrillCommand(null, configManager));
+        getCommand("paladrill").setExecutor(new PaladrillCommand());
         getCommand("day").setExecutor(new DayCommand());
         getCommand("night").setExecutor(new NightCommand());
         getCommand("invsee").setExecutor(new InvSeeAdvancedCommand());
@@ -86,10 +60,11 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("sun").setExecutor(new SunCommand());
     }
 
-    /**
-     * Get the config manager instance
-     */
-    public ConfigManager getConfigManager() {
-        return configManager;
+    public static PalaDrillSpigot getInstance() {
+        return instance;
+    }
+
+    public static FileConfiguration getConfigFile() {
+        return getInstance().getConfig();
     }
 }

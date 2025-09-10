@@ -4,7 +4,11 @@ import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
+
+import fr.paladrillspigot.PalaDrillSpigot;
+
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.io.BufferedReader;
@@ -16,6 +20,8 @@ public class CapeCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        FileConfiguration config = PalaDrillSpigot.getInstance().getConfig();
+
         if (!(sender instanceof Player)) {
             sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be executed by a player.");
             return true;
@@ -32,6 +38,16 @@ public class CapeCommand implements CommandExecutor {
 
         System.out.println(arg);
 
+        String protocol = config.getBoolean("api.secure") ? "https://" : "http://";
+        String domain = config.getString("api.domain");
+        int port = config.getInt("api.port");
+        String route = config.getString("api.route");
+        String key = config.getString("api.key");
+
+        String urlString = protocol + domain + ":" + port + "/" + route;
+
+        URL apiUrl = null;
+
         switch (arg) {
             case "help":
                 player.sendMessage(ChatColor.DARK_GREEN
@@ -41,7 +57,7 @@ public class CapeCommand implements CommandExecutor {
                         + ChatColor.GOLD
                         + "/cape https://url-of-cape-with-optfine-format.gif : Need to be the exact syntax\n"
                         + ChatColor.GOLD + "Any troubles ? Contact Staff\n"
-                        + ChatColor.GOLD + "How to make your own cape ? \n" 
+                        + ChatColor.GOLD + "How to make your own cape ? \n"
                         + ChatColor.BLUE + "https://autocape.app/   Use this website to make your own cape \n"
                         + ChatColor.GRAY + "After created your cape, copy the image url link and paste it here\n"
                         + ChatColor.DARK_GREEN + "========================");
@@ -49,10 +65,10 @@ public class CapeCommand implements CommandExecutor {
 
             case "clear":
                 try {
-                    URL url = new URL("http://play.paladrill.ovh:50995/mon-api?capeURL=" + arg + "&nickname="
-                            + player.getName() + "&key=zqsdsslbitches");
+                    apiUrl = new URL(
+                            urlString + "?capeURL=" + arg + "&nickname=" + player.getUniqueId() + "&key=" + key);
 
-                    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                    HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
 
                     conn.setRequestMethod("GET");
                     BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
@@ -76,10 +92,10 @@ public class CapeCommand implements CommandExecutor {
                 break;
             default:
                 try {
-                    URL url = new URL("http://play.paladrill.ovh:50995/mon-api?capeURL=" + arg + "&nickname="
-                            + player.getUniqueId() + "&key=zqsdsslbitches");
+                    apiUrl = new URL(
+                            urlString + "?capeURL=" + arg + "&nickname=" + player.getUniqueId() + "&key=" + key);
 
-                    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                    HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
 
                     conn.setRequestMethod("GET");
                     BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
