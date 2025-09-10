@@ -9,7 +9,8 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 public class VisionCommand implements CommandExecutor {
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
+            + ChatColor.DARK_GREEN + "]";
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -28,7 +29,8 @@ public class VisionCommand implements CommandExecutor {
 
         switch (arg) {
             case "give":
-                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
+                player.addPotionEffect(
+                        new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
                 player.sendMessage(globalPrefix + ChatColor.RED + " Your night vision effect has been gived!");
                 break;
             case "clear":
@@ -41,7 +43,9 @@ public class VisionCommand implements CommandExecutor {
                         + ChatColor.GOLD + "/vision give : Give night vision effect for you\n"
                         + ChatColor.GOLD + "/vision clear : Remove night vision effect for you\n"
                         + ChatColor.GOLD + "Any troubles ? Contact Staff\n"
-                        + ChatColor.DARK_GREEN + "========================");
+                        + ChatColor.DARK_GREEN
+                        + "========================"
+                        );
                 break;
         }
         return true;
