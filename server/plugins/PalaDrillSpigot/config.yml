@@ -11,7 +11,7 @@ rtp:
 
 api:
   secure: false
-  domain: play.paladrill.ovh
+  domain: 127.0.0.1
   port: 50995
   route: mon-api
   key: zqsdsslbitches

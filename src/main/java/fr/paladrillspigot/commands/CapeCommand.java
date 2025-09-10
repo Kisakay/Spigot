@@ -66,7 +66,7 @@ public class CapeCommand implements CommandExecutor {
             case "clear":
                 try {
                     apiUrl = new URL(
-                            urlString + "?capeURL=" + arg + "&nickname=" + player.getUniqueId() + "&key=" + key);
+                            urlString + "?capeURL=" + arg + "&uuid=" + player.getUniqueId() + "&key=" + key);
 
                     HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
 
@@ -93,7 +93,7 @@ public class CapeCommand implements CommandExecutor {
             default:
                 try {
                     apiUrl = new URL(
-                            urlString + "?capeURL=" + arg + "&nickname=" + player.getUniqueId() + "&key=" + key);
+                            urlString + "?capeURL=" + arg + "&uuid=" + player.getUniqueId() + "&key=" + key);
 
                     HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
 
