@@ -99,6 +99,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         // Vérifie si le joueur est dans un véhicule avant de le faire sortir
         if (player.isInsideVehicle()) {
             player.leaveVehicle();
+            player.kickPlayer("Trying to usebug");
         }
     }
 }
