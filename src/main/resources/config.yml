@@ -23,3 +23,5 @@ lobby:
   pitch: 3.0
   yaw: 128.0
   world: lobby
+
+keepInventory: [world, world_the_end, world_nether]

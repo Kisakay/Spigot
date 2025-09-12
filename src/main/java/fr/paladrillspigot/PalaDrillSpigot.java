@@ -1,19 +1,26 @@
 package fr.paladrillspigot;
 
+import java.util.List;
+
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import fr.paladrillspigot.commands.*;
 
-public final class PalaDrillSpigot extends JavaPlugin {
+public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     private static PalaDrillSpigot instance;
     private BackpackCommand backpackCommand;
 
     @Override
     public void onEnable() {
+        this.getServer().getPluginManager().registerEvents(this, this);
+
         instance = this;
 
-        // Sauvegarde la config par défaut depuis le JAR
         saveDefaultConfig();
 
         backpackCommand = new BackpackCommand();
@@ -69,4 +76,21 @@ public final class PalaDrillSpigot extends JavaPlugin {
     public static FileConfiguration getConfigFile() {
         return getInstance().getConfig();
     }
+
+    @EventHandler
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        Player player = event.getEntity();
+        String worldName = player.getWorld().getName();
+
+        List<String> worlds = this.getConfig().getStringList("keepInventory");
+
+        getLogger().info("user mort fdp");
+        ;
+        if (worlds.contains(worldName)) {
+            event.setKeepInventory(true);
+            event.setKeepLevel(true);
+            event.getDrops().clear();
+        }
+    }
+
 }

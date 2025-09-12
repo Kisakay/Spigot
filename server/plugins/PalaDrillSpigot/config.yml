@@ -23,3 +23,6 @@ lobby:
   pitch: 3.0
   yaw: 128.0
   world: world
+
+
+keepInventory: [world]
