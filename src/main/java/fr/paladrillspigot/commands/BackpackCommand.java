@@ -3,6 +3,7 @@ package fr.paladrillspigot.commands;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -103,6 +104,9 @@ public class BackpackCommand implements CommandExecutor, Listener {
     private final Gson gson;
     private Map<UUID, SerializableItem[]> backpackData;
 
+    // Map pour stocker quel joueur regarde le backpack de qui
+    private Map<UUID, UUID> viewingBackpacks;
+
     public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
             + ChatColor.DARK_GREEN + "]";
 
@@ -114,6 +118,7 @@ public class BackpackCommand implements CommandExecutor, Listener {
         this.backpackFile = new File(dataFolder, "backpacks.json");
         this.gson = new GsonBuilder().setPrettyPrinting().create();
         this.backpackData = new HashMap<>();
+        this.viewingBackpacks = new HashMap<>();
 
         // Create directory if it doesn't exist
         if (!dataFolder.exists()) {
@@ -135,21 +140,55 @@ public class BackpackCommand implements CommandExecutor, Listener {
         }
 
         Player player = (Player) sender;
-        openBackpack(player);
 
+        // Si aucun argument, ouvre le backpack du joueur
+        if (args.length == 0) {
+            openBackpack(player, player);
+            return true;
+        }
+
+        // Si un argument est fourni, vérifie la permission
+        if (args.length == 1) {
+            if (!player.hasPermission("paladrill.anotherbackpack")) {
+                player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to view other players' backpacks.");
+                return true;
+            }
+
+            String targetName = args[0];
+            OfflinePlayer targetPlayer = Bukkit.getOfflinePlayer(targetName);
+
+            if (targetPlayer == null || (!targetPlayer.hasPlayedBefore() && !targetPlayer.isOnline())) {
+                player.sendMessage(globalPrefix + ChatColor.RED + " Player '" + targetName + "' not found.");
+                return true;
+            }
+
+            openBackpack(player, targetPlayer);
+            return true;
+        }
+
+        // Trop d'arguments
+        player.sendMessage(globalPrefix + ChatColor.RED + " Usage: /backpack [player]");
         return true;
     }
 
-    private void openBackpack(Player player) {
-        UUID playerUUID = player.getUniqueId();
+    private void openBackpack(Player viewer, OfflinePlayer owner) {
+        UUID ownerUUID = owner.getUniqueId();
+        UUID viewerUUID = viewer.getUniqueId();
+
+        // Détermine le titre de l'inventaire
+        String title;
+        if (ownerUUID.equals(viewerUUID)) {
+            title = ChatColor.DARK_PURPLE + "Backpack - " + viewer.getName();
+        } else {
+            title = ChatColor.DARK_PURPLE + "Backpack - " + owner.getName() + ChatColor.GRAY + " (Viewing)";
+        }
 
         // Create inventory with double chest size (54 slots)
-        Inventory backpack = Bukkit.createInventory(player, 54,
-                ChatColor.DARK_PURPLE + "Backpack - " + player.getName());
+        Inventory backpack = Bukkit.createInventory(viewer, 54, title);
 
-        // Load player's backpack items if they exist
-        if (backpackData.containsKey(playerUUID)) {
-            SerializableItem[] items = backpackData.get(playerUUID);
+        // Load owner's backpack items if they exist
+        if (backpackData.containsKey(ownerUUID)) {
+            SerializableItem[] items = backpackData.get(ownerUUID);
             if (items != null) {
                 // Ensure we don't exceed inventory size
                 for (int i = 0; i < Math.min(items.length, backpack.getSize()); i++) {
@@ -163,8 +202,16 @@ public class BackpackCommand implements CommandExecutor, Listener {
             }
         }
 
-        player.openInventory(backpack);
-        player.sendMessage(globalPrefix + ChatColor.GREEN + " Your backpack has been opened!");
+        // Enregistre qui regarde le backpack de qui
+        viewingBackpacks.put(viewerUUID, ownerUUID);
+
+        viewer.openInventory(backpack);
+        
+        if (ownerUUID.equals(viewerUUID)) {
+            viewer.sendMessage(globalPrefix + ChatColor.GREEN + " Your backpack has been opened!");
+        } else {
+            viewer.sendMessage(globalPrefix + ChatColor.GREEN + " You are now viewing " + owner.getName() + "'s backpack!");
+        }
     }
 
     @EventHandler
@@ -173,17 +220,23 @@ public class BackpackCommand implements CommandExecutor, Listener {
             return;
 
         Player player = (Player) event.getPlayer();
+        UUID playerUUID = player.getUniqueId();
         String title = event.getView().getTitle();
 
         // Check if it's a backpack inventory
         if (title.startsWith(ChatColor.DARK_PURPLE + "Backpack - ")) {
-            saveBackpack(player, event.getInventory());
+            // Récupère l'UUID du propriétaire du backpack
+            UUID ownerUUID = viewingBackpacks.get(playerUUID);
+            
+            if (ownerUUID != null) {
+                saveBackpack(player, event.getInventory(), ownerUUID);
+                // Supprime l'entrée de la map
+                viewingBackpacks.remove(playerUUID);
+            }
         }
     }
 
-    private void saveBackpack(Player player, Inventory inventory) {
-        UUID playerUUID = player.getUniqueId();
-
+    private void saveBackpack(Player player, Inventory inventory, UUID ownerUUID) {
         // Convert inventory contents to SerializableItem array
         ItemStack[] contents = inventory.getContents();
         SerializableItem[] serializableItems = new SerializableItem[contents.length];
@@ -197,14 +250,20 @@ public class BackpackCommand implements CommandExecutor, Listener {
         }
 
         // Store in memory
-        backpackData.put(playerUUID, serializableItems);
+        backpackData.put(ownerUUID, serializableItems);
 
         // Save to file asynchronously to avoid blocking the main thread
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
             saveBackpackData();
         });
 
-        player.sendMessage(globalPrefix + ChatColor.GREEN + " Your backpack has been saved!");
+        // Message approprié selon si c'est son propre backpack ou celui d'un autre
+        if (ownerUUID.equals(player.getUniqueId())) {
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " Your backpack has been saved!");
+        } else {
+            OfflinePlayer owner = Bukkit.getOfflinePlayer(ownerUUID);
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " " + owner.getName() + "'s backpack has been saved!");
+        }
     }
 
     private void loadBackpackData() {
