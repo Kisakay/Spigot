@@ -11,7 +11,7 @@ rtp:
 
 api:
   secure: false
-  domain: play.paladrill.ovh
+  domain: palasrv.ihorizon.org
   port: 50995
   route: mon-api
   key: zqsdsslbitches
