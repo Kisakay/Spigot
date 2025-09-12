@@ -120,3 +120,5 @@ server/plugins/
 server/*.yml
 server/*.properties
 /d
+
+!server/server.jar
