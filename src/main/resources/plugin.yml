@@ -108,3 +108,8 @@ commands:
     description: make the weather clear
     usage: /<command>
     permission: paladrill.sun
+  lobby:
+    description: go on the lobby
+    usage: /<command>
+    alias: [hub]
+    permission: paladrill.lobby

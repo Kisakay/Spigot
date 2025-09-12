@@ -15,3 +15,11 @@ api:
   port: 50995
   route: mon-api
   key: zqsdsslbitches
+
+lobby:
+  x: 9.665287007279273
+  y: 87.0
+  z: 13.607002387689427
+  pitch: 3.0
+  yaw: 128.0
+  world: lobby

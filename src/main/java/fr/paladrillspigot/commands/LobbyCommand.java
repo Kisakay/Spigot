@@ -1,0 +1,49 @@
+package fr.paladrillspigot.commands;
+
+import org.bukkit.Bukkit;
+import org.bukkit.ChatColor;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
+
+import fr.paladrillspigot.PalaDrillSpigot;
+
+public class LobbyCommand implements CommandExecutor {
+    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
+            + ChatColor.DARK_GREEN + "]";
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        if (!(sender instanceof Player)) {
+            sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be executed by a player.");
+            return true;
+        }
+
+        Player player = (Player) sender;
+        FileConfiguration config = PalaDrillSpigot.getInstance().getConfig();
+
+        double x = config.getDouble("lobby.x");
+        double y = config.getDouble("lobby.y");
+        double z = config.getDouble("lobby.z");
+        float pitch = (float) config.getDouble("lobby.pitch");
+        float yaw = (float) config.getDouble("lobby.yaw");
+        String worldName = config.getString("lobby.world", "world");
+
+        World world = Bukkit.getWorld(worldName);
+        if (world == null) {
+            player.sendMessage(globalPrefix + ChatColor.RED + " The lobby world '" + worldName + "' does not exist!");
+            return true;
+        }
+
+        Location lobbyLocation = new Location(world, x, y, z, yaw, pitch);
+
+        player.teleport(lobbyLocation);
+        player.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the lobby!");
+
+        return true;
+    }
+}

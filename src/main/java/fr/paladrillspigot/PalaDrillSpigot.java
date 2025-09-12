@@ -40,7 +40,7 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("gm3").setExecutor(new Gm3Command());
         getCommand("ecls").setExecutor(new EclCommand());
         getCommand("minage").setExecutor(new MinageCommand());
-        getCommand("faction").setExecutor(new FactionCommand());
+        getCommand("fac").setExecutor(new FactionCommand());
         getCommand("feed").setExecutor(new FeedCommand());
         getCommand("furnace").setExecutor(new FurnaceCommand());
         getCommand("ec").setExecutor(new EnderChestCommand());
@@ -58,6 +58,8 @@ public final class PalaDrillSpigot extends JavaPlugin {
         getCommand("repair").setExecutor(new RepairCommand());
         getCommand("rain").setExecutor(new RainCommand());
         getCommand("sun").setExecutor(new SunCommand());
+        getCommand("lobby").setExecutor(new LobbyCommand());
+
     }
 
     public static PalaDrillSpigot getInstance() {
