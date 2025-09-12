@@ -35,7 +35,7 @@ commands:
     description: Teleport to Minage's Servers !
     usage: /<command>
     permission: paladrillspigot.minage
-  faction:
+  fac:
     description: Teleport to Faction's Servers !
     usage: /<command>
     permission: paladrillspigot.faction
