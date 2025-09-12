@@ -113,3 +113,7 @@ commands:
     usage: /<command>
     alias: [hub]
     permission: paladrill.lobby
+  top:
+    description: go on the the top
+    usage: /<command>
+    permission: paladrill.top

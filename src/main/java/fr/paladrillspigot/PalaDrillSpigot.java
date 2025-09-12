@@ -66,7 +66,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         getCommand("rain").setExecutor(new RainCommand());
         getCommand("sun").setExecutor(new SunCommand());
         getCommand("lobby").setExecutor(new LobbyCommand());
-
+        getCommand("top").setExecutor(new TopCommand());
     }
 
     public static PalaDrillSpigot getInstance() {
@@ -84,8 +84,6 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
 
         List<String> worlds = this.getConfig().getStringList("keepInventory");
 
-        getLogger().info("user mort fdp");
-        ;
         if (worlds.contains(worldName)) {
             event.setKeepInventory(true);
             event.setKeepLevel(true);
