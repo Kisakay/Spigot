@@ -119,6 +119,7 @@ server/*.txt
 server/plugins/
 server/*.yml
 server/*.properties
+server/crash-reports
 /d
 
 !server/server.jar
