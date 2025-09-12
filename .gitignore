@@ -116,6 +116,7 @@ server/*.json
 server/world
 server/world_the_end
 server/*.txt
+server/plugins/
 server/*.yml
 server/*.properties
 /d
