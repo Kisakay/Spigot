@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import fr.paladrillspigot.commands.*;
@@ -91,4 +92,13 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         }
     }
 
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+
+        // Vérifie si le joueur est dans un véhicule avant de le faire sortir
+        if (player.isInsideVehicle()) {
+            player.leaveVehicle();
+        }
+    }
 }
