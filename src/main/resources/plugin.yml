@@ -117,3 +117,68 @@ commands:
     description: go on the the top
     usage: /<command>
     permission: paladrill.top
+  warp:
+    description: warp cool
+    usage: /<command>
+    permission: paladrill.warp
+
+permissions:
+  paladrillspigot.warp.*:
+    description: Grants all warp permissions
+    default: op
+    children:
+      paladrillspigot.warp.create: true
+      paladrillspigot.warp.delete: true
+      paladrillspigot.warp.teleport: true
+      paladrillspigot.warp.modify: true
+      paladrillspigot.warp.list: true
+      paladrillspigot.warp.info: true
+  
+  paladrillspigot.warp.create:
+    description: Allows creating new warps
+    default: op
+  
+  paladrillspigot.warp.delete:
+    description: Allows deleting existing warps
+    default: op
+  
+  paladrillspigot.warp.teleport:
+    description: Allows teleporting to warps
+    default: "not op"
+  
+  paladrillspigot.warp.modify:
+    description: Allows modifying warp locations
+    default: op
+  
+  paladrillspigot.warp.list:
+    description: Allows listing all warps
+    default: "not op"
+  
+  paladrillspigot.warp.info:
+    description: Allows viewing warp information
+    default: "not op"
+  
+  # Additional permission groups for different user roles
+  paladrillspigot.warp.user:
+    description: Basic warp permissions for regular users
+    default: "not op"
+    children:
+      paladrillspigot.warp.teleport: true
+      paladrillspigot.warp.list: true
+      paladrillspigot.warp.info: true
+  
+  paladrillspigot.warp.moderator:
+    description: Moderator warp permissions
+    default: "not op"
+    children:
+      paladrillspigot.warp.teleport: true
+      paladrillspigot.warp.list: true
+      paladrillspigot.warp.info: true
+      paladrillspigot.warp.create: true
+      paladrillspigot.warp.modify: true
+  
+  paladrillspigot.warp.admin:
+    description: Full warp permissions for administrators
+    default: op
+    children:
+      paladrillspigot.warp.*: true
