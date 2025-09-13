@@ -2,6 +2,8 @@ package fr.paladrillspigot;
 
 import java.util.List;
 
+import org.bukkit.BanList;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -15,10 +17,12 @@ import fr.paladrillspigot.commands.*;
 public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     private static PalaDrillSpigot instance;
     private BackpackCommand backpackCommand;
+    public FileConfiguration config;
 
     @Override
     public void onEnable() {
         this.getServer().getPluginManager().registerEvents(this, this);
+        this.config = this.getConfig();
 
         instance = this;
 
@@ -74,16 +78,12 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         return instance;
     }
 
-    public static FileConfiguration getConfigFile() {
-        return getInstance().getConfig();
-    }
-
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player player = event.getEntity();
         String worldName = player.getWorld().getName();
 
-        List<String> worlds = this.getConfig().getStringList("keepInventory");
+        List<String> worlds = this.config.getStringList("keepInventory");
 
         if (worlds.contains(worldName)) {
             event.setKeepInventory(true);
@@ -96,10 +96,29 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
-        // Vérifie si le joueur est dans un véhicule avant de le faire sortir
-        if (player.isInsideVehicle()) {
-            player.leaveVehicle();
-            player.kickPlayer("Trying to usebug");
+        if (this.config.getBoolean("usebug_boat_on_join.enabled")) {
+            int delay = this.config.getInt("usebug_boat_on_join.tick_delay");
+
+            Bukkit.getScheduler().runTaskLater(this, () -> {
+                if (player.isOnline() && player.isInsideVehicle()) {
+                    player.leaveVehicle();
+
+                    String sanction = this.config.getString("usebug_boat_on_join.sanction");
+                    String reason = this.config.getString("usebug_boat_on_join.sanction_message");
+
+                    switch (sanction) {
+                        case "kick":
+                            player.kickPlayer(reason != null ? reason : "Trying to use bug");
+                            break;
+                        case "ban":
+                            Bukkit.getBanList(BanList.Type.NAME).addBan(player.getName(), reason, null, "Server");
+                            player.kickPlayer(reason != null ? reason : "Trying to use bug");
+                        default:
+                            player.kickPlayer(reason != null ? reason : "Trying to use bug");
+                            break;
+                    }
+                }
+            }, delay);
         }
     }
 }

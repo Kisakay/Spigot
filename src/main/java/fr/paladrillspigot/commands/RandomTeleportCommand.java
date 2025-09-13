@@ -46,13 +46,13 @@ public class RandomTeleportCommand implements CommandExecutor {
         UUID playerId = player.getUniqueId();
 
         // Check if RTP is enabled
-        if (!plugin.getConfig().getBoolean("rtp.enabled", true)) {
+        if (!PalaDrillSpigot.getInstance().config.getBoolean("rtp.enabled", true)) {
             player.sendMessage(globalPrefix + ChatColor.RED + " Random teleport is currently disabled!");
             return true;
         }
 
         // Check cooldown
-        int cooldownTime = plugin.getConfig().getInt("rtp.cooldown", 300);
+        int cooldownTime = PalaDrillSpigot.getInstance().config.getInt("rtp.cooldown", 300);
         if (cooldownTime > 0 && cooldowns.containsKey(playerId)) {
             long timeLeft = (cooldowns.get(playerId) + (cooldownTime * 1000L)) - System.currentTimeMillis();
             if (timeLeft > 0) {
@@ -72,7 +72,7 @@ public class RandomTeleportCommand implements CommandExecutor {
         }
 
         // Get allowed worlds from config
-        List<String> allowedWorlds = plugin.getConfig().getStringList("rtp.allowed-worlds");
+        List<String> allowedWorlds = PalaDrillSpigot.getInstance().config.getStringList("rtp.allowed-worlds");
         if (allowedWorlds.isEmpty()) {
             player.sendMessage(globalPrefix + ChatColor.RED + " No worlds are configured for random teleport!");
             return true;
@@ -86,9 +86,9 @@ public class RandomTeleportCommand implements CommandExecutor {
         }
 
         // Get teleport parameters from config
-        int maxRadius = plugin.getConfig().getInt("rtp.max-radius", 5000);
-        int minRadius = plugin.getConfig().getInt("rtp.min-radius", 100);
-        int maxAttempts = plugin.getConfig().getInt("rtp.max-attempts", 10);
+        int maxRadius = PalaDrillSpigot.getInstance().config.getInt("rtp.max-radius", 5000);
+        int minRadius = PalaDrillSpigot.getInstance().config.getInt("rtp.min-radius", 100);
+        int maxAttempts = PalaDrillSpigot.getInstance().config.getInt("rtp.max-attempts", 10);
 
         player.sendMessage(globalPrefix + ChatColor.YELLOW + " Searching for a safe location...");
 
@@ -291,7 +291,7 @@ public class RandomTeleportCommand implements CommandExecutor {
             return 0;
         }
 
-        int cooldownTime = plugin.getConfig().getInt("rtp.cooldown", 300);
+        int cooldownTime = PalaDrillSpigot.getInstance().config.getInt("rtp.cooldown", 300);
         long timeLeft = (cooldowns.get(playerId) + (cooldownTime * 1000L)) - System.currentTimeMillis();
 
         return timeLeft > 0 ? (int) (timeLeft / 1000) : 0;

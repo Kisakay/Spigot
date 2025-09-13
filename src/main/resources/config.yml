@@ -25,3 +25,11 @@ lobby:
   world: lobby
 
 keepInventory: [world, world_the_end, world_nether]
+usebug_boat_on_join:
+  enabled: true
+  # Can be kick, ban, freeze
+  sanction: "kick"
+  # Sanction message
+  sanction_message: "Trying to usebug boat"
+  # tick load after player join
+  tick_delay: 5

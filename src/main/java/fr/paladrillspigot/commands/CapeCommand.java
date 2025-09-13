@@ -20,7 +20,7 @@ public class CapeCommand implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        FileConfiguration config = PalaDrillSpigot.getInstance().getConfig();
+        FileConfiguration config = PalaDrillSpigot.getInstance().config;
 
         if (!(sender instanceof Player)) {
             sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be executed by a player.");

@@ -24,7 +24,7 @@ public class LobbyCommand implements CommandExecutor {
         }
 
         Player player = (Player) sender;
-        FileConfiguration config = PalaDrillSpigot.getInstance().getConfig();
+        FileConfiguration config = PalaDrillSpigot.getInstance().config;
 
         double x = config.getDouble("lobby.x");
         double y = config.getDouble("lobby.y");
