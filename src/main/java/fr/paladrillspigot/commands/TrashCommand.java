@@ -2,13 +2,11 @@ package fr.paladrillspigot.commands;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
-import org.bukkit.inventory.ItemStack;
 
 public class TrashCommand implements CommandExecutor {
     
@@ -32,12 +30,6 @@ public class TrashCommand implements CommandExecutor {
         
         // Create trash inventory (54 slots = double chest)
         Inventory trashInventory = Bukkit.createInventory(null, 54, ChatColor.RED + "Trash Can" + ChatColor.GRAY + " - Items will be deleted!");
-        
-        // Fill bottom row with barrier blocks as decoration
-        ItemStack barrier = new ItemStack(Material.BARRIER);
-        for (int i = 45; i < 54; i++) {
-            trashInventory.setItem(i, barrier);
-        }
         
         // Open trash inventory
         player.openInventory(trashInventory);
