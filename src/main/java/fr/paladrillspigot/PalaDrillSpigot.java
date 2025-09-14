@@ -75,6 +75,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         getCommand("warp").setExecutor(new WarpCommand(this));
         getCommand("warp").setTabCompleter(new WarpCommand(this));
         getCommand("craft").setExecutor(new CraftCommand());
+        getCommand("bottom").setExecutor(new BottomCommand());
     }
 
     public static PalaDrillSpigot getInstance() {

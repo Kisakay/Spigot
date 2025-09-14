@@ -129,6 +129,11 @@ commands:
     description: crafting table
     usage: /<command>
     permission: paladrill.craft
+  bottom:
+    description: en bas là
+    usage: /<command>
+    aliases: [enbasla, bas]
+    permission: paladrill.bottom
 
 permissions:
   paladrillspigot.warp.*:
