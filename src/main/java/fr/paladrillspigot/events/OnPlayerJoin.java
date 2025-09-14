@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.plugin.Plugin;
 
 import fr.paladrillspigot.PalaDrillSpigot;
 
@@ -23,7 +22,7 @@ public class OnPlayerJoin implements Listener {
         if (this.plugin.config.getBoolean("usebug_boat_on_join.enabled")) {
             int delay = this.plugin.config.getInt("usebug_boat_on_join.tick_delay");
 
-            Bukkit.getScheduler().runTaskLater((Plugin) this, () -> {
+            Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
                 if (player.isOnline() && player.isInsideVehicle()) {
                     player.leaveVehicle();
 
@@ -37,6 +36,9 @@ public class OnPlayerJoin implements Listener {
                         case "ban":
                             Bukkit.getBanList(BanList.Type.NAME).addBan(player.getName(), reason, null, "Server");
                             player.kickPlayer(reason != null ? reason : "Trying to use bug");
+                            break;
+                        case "nothing":
+                            break;
                         default:
                             player.kickPlayer(reason != null ? reason : "Trying to use bug");
                             break;
