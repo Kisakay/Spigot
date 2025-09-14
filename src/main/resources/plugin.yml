@@ -14,19 +14,23 @@ commands:
   gm0:
     description: gamemode survival !
     usage: /<command>
+    aliases: [gms]
     permission: paladrillspigot.gm0
   gm1:
     description: gamemode creative !
     usage: /<command>
+    aliases: [gmc]
     permission: paladrillspigot.gm1
   gm2:
     description: gamemode adventure !
     usage: /<command>
+    aliases: [gma]
     permission: paladrillspigot.gm2
   gm3:
     description: gamemode spectator !
     usage: /<command>
     permission: paladrillspigot.gm3
+    aliases: [spect, spec]
   ecls:
     description: clear all efects !
     usage: /<command>
@@ -111,7 +115,7 @@ commands:
   lobby:
     description: go on the lobby
     usage: /<command>
-    alias: [hub]
+    aliases: [hub]
     permission: paladrill.lobby
   top:
     description: go on the the top
@@ -121,6 +125,10 @@ commands:
     description: warp cool
     usage: /<command>
     permission: paladrill.warp
+  craft:
+    description: crafting table
+    usage: /<command>
+    permission: paladrill.craft
 
 permissions:
   paladrillspigot.warp.*:
