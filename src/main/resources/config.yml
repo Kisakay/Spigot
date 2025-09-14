@@ -34,14 +34,14 @@ usebug_boat_on_join:
   # tick load after player join
   tick_delay: 5
 
+# Only alloweds worlds for explosion
+Only-Unallowed-Worlds-For-Explosion: [lobby, DIM10, DIM11, DIM1, DIM-1, trans2fou]
 #Cancel TNT and/or creeper explosions.
 Creeper-Cancel-Explosions: true
 TNT-Cancel-Explosions: true
-
 #Cancel damage caused from explosions of TNT and/or creepers.
 Cancel-Damage-From-Creeper-Explosions: true
 Cancel-Damage-From-TNT-Explosions: true
-
 #Keep the effect of the explosion if Cancel-Explosions is set to false.
 #NOTE: Keep this to false if you keep explosions enabled!
 Creeper-Keep-Effect: true
