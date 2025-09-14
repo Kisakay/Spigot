@@ -39,8 +39,9 @@ public class OnPlayerJoin implements Listener {
                             break;
                         case "nothing":
                             break;
-                        default:
-                            player.kickPlayer(reason != null ? reason : "Trying to use bug");
+                        case "freeze":
+                            player.setFlySpeed(0);
+                            player.setWalkSpeed(0);
                             break;
                     }
                 }
