@@ -122,6 +122,14 @@ commands:
     description: go on the the top
     usage: /<command>
     permission: paladrill.top
+  up:
+    description: go up
+    usage: /<command>
+    permission: paladrill.up
+  down:
+    description: go down
+    usage: /<command>
+    permission: paladrill.down
   warp:
     description: warp cool
     usage: /<command>
