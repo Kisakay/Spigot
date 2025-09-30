@@ -38,7 +38,7 @@ public class RandomTeleportCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!(sender instanceof Player)) {
-            sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be executed by a player.");
+                  sender.sendMessage(globalPrefix + ChatColor.RED + plugin.getConfig().getString("lang.commmand_only_player", "§c⚠️ This command can only be executed by a player!"));
             return true;
         }
 

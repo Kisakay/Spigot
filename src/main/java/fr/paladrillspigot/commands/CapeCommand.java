@@ -17,8 +17,10 @@ import java.io.InputStreamReader;
 
 public class CapeCommand implements CommandExecutor {
     public static String globalPrefix;
+    private final JavaPlugin plugin;
 
     public CapeCommand(JavaPlugin plugin) {
+        this.plugin = plugin;
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 
@@ -27,7 +29,7 @@ public class CapeCommand implements CommandExecutor {
         FileConfiguration config = PalaDrillSpigot.getInstance().config;
 
         if (!(sender instanceof Player)) {
-            sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be executed by a player.");
+                  sender.sendMessage(globalPrefix + ChatColor.RED + plugin.getConfig().getString("lang.commmand_only_player", "§c⚠️ This command can only be executed by a player!"));
             return true;
         }
 

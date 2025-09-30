@@ -10,8 +10,10 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class DayCommand implements CommandExecutor {
 
     public static String globalPrefix;
+    private final JavaPlugin plugin;
 
     public DayCommand(JavaPlugin plugin) {
+        this.plugin = plugin;
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 
@@ -19,7 +21,8 @@ public class DayCommand implements CommandExecutor {
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         // Check if sender is a player
         if (!(sender instanceof Player)) {
-            sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be used by players!");
+            sender.sendMessage(globalPrefix + ChatColor.RED + plugin.getConfig().getString("lang.commmand_only_player",
+                    "§c⚠️ This command can only be executed by a player!"));
             return true;
         }
 
