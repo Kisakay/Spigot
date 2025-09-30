@@ -8,10 +8,14 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public class RepairCommand implements CommandExecutor {
+    public static String globalPrefix;
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
+    public RepairCommand(JavaPlugin plugin) {
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -42,13 +46,15 @@ public class RepairCommand implements CommandExecutor {
         } else {
             // Repair another player's item
             if (!player.hasPermission("paladrill.repair.others")) {
-                player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to repair other players' items!");
+                player.sendMessage(
+                        globalPrefix + ChatColor.RED + " You don't have permission to repair other players' items!");
                 return true;
             }
 
             Player target = Bukkit.getPlayer(args[0]);
             if (target == null) {
-                player.sendMessage(globalPrefix + ChatColor.RED + " Player '" + args[0] + "' not found or is not online!");
+                player.sendMessage(
+                        globalPrefix + ChatColor.RED + " Player '" + args[0] + "' not found or is not online!");
                 return true;
             }
 
@@ -105,7 +111,8 @@ public class RepairCommand implements CommandExecutor {
         if (repairedCount == 0) {
             player.sendMessage(globalPrefix + ChatColor.YELLOW + " No items needed repairing!");
         } else {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Repaired " + repairedCount + " item(s) successfully!");
+            player.sendMessage(
+                    globalPrefix + ChatColor.GREEN + " Repaired " + repairedCount + " item(s) successfully!");
         }
 
         return true;

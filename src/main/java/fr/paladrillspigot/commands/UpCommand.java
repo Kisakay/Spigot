@@ -10,11 +10,15 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public class UpCommand implements CommandExecutor {
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
-            + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
+
+    public UpCommand(JavaPlugin plugin) {
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -31,10 +35,12 @@ public class UpCommand implements CommandExecutor {
             return true;
         }
 
-        // Si un argument est fourni, vérifie la permission pour téléporter un autre joueur
+        // Si un argument est fourni, vérifie la permission pour téléporter un autre
+        // joueur
         if (args.length == 1) {
             if (!player.hasPermission("paladrill.up.others")) {
-                player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to teleport other players up.");
+                player.sendMessage(
+                        globalPrefix + ChatColor.RED + " You don't have permission to teleport other players up.");
                 return true;
             }
 
@@ -83,10 +89,13 @@ public class UpCommand implements CommandExecutor {
         target.teleport(upLocation);
 
         if (target.equals(executor)) {
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been moved up to the next floor! (Y: " + (nextFloorY + 1) + ")");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been moved up to the next floor! (Y: "
+                    + (nextFloorY + 1) + ")");
         } else {
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been moved up by " + executor.getName() + "! (Y: " + (nextFloorY + 1) + ")");
-            executor.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + " has been moved up to the next floor! (Y: " + (nextFloorY + 1) + ")");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been moved up by " + executor.getName()
+                    + "! (Y: " + (nextFloorY + 1) + ")");
+            executor.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName()
+                    + " has been moved up to the next floor! (Y: " + (nextFloorY + 1) + ")");
         }
     }
 

@@ -21,8 +21,7 @@ import java.util.stream.Collectors;
 
 public class WarpCommand implements CommandExecutor, TabCompleter {
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
-            + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
 
     private final JavaPlugin plugin;
     private final File warpsFile;
@@ -34,6 +33,7 @@ public class WarpCommand implements CommandExecutor, TabCompleter {
         this.warpsFile = new File(plugin.getDataFolder(), "warps.json");
         this.gson = new GsonBuilder().setPrettyPrinting().create();
         this.warps = new HashMap<>();
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
         loadWarps();
     }
 

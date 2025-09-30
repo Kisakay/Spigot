@@ -26,13 +26,13 @@ public class RandomTeleportCommand implements CommandExecutor {
     private final Random random;
     private final Map<UUID, Long> cooldowns;
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
-            + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
 
-    public RandomTeleportCommand() {
+    public RandomTeleportCommand(JavaPlugin plugin) {
         this.plugin = PalaDrillSpigot.getInstance();
         this.random = new Random();
         this.cooldowns = new HashMap<>();
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 
     @Override

@@ -10,11 +10,15 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public class TopCommand implements CommandExecutor {
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
-            + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
+
+    public TopCommand(JavaPlugin plugin) {
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -31,10 +35,12 @@ public class TopCommand implements CommandExecutor {
             return true;
         }
 
-        // Si un argument est fourni, vérifie la permission pour téléporter un autre joueur
+        // Si un argument est fourni, vérifie la permission pour téléporter un autre
+        // joueur
         if (args.length == 1) {
             if (!player.hasPermission("paladrill.top.others")) {
-                player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to teleport other players to the top.");
+                player.sendMessage(globalPrefix + ChatColor.RED
+                        + " You don't have permission to teleport other players to the top.");
                 return true;
             }
 
@@ -58,7 +64,7 @@ public class TopCommand implements CommandExecutor {
     private void teleportToTop(Player target, Player executor) {
         Location currentLocation = target.getLocation();
         World world = currentLocation.getWorld();
-        
+
         if (world == null) {
             executor.sendMessage(globalPrefix + ChatColor.RED + " Unable to determine the world.");
             return;
@@ -69,8 +75,8 @@ public class TopCommand implements CommandExecutor {
         int highestY = findHighestNonAirBlock(world, x, z);
 
         if (highestY == -1) {
-            executor.sendMessage(globalPrefix + ChatColor.RED + " No solid block found above " + 
-                (target.equals(executor) ? "you" : target.getName()) + ".");
+            executor.sendMessage(globalPrefix + ChatColor.RED + " No solid block found above " +
+                    (target.equals(executor) ? "you" : target.getName()) + ".");
             return;
         }
 
@@ -84,20 +90,23 @@ public class TopCommand implements CommandExecutor {
 
         // Messages appropriés
         if (target.equals(executor)) {
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the top! (Y: " + (highestY + 1) + ")");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the top! (Y: "
+                    + (highestY + 1) + ")");
         } else {
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the top by " + executor.getName() + "! (Y: " + (highestY + 1) + ")");
-            executor.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + " has been teleported to the top! (Y: " + (highestY + 1) + ")");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the top by "
+                    + executor.getName() + "! (Y: " + (highestY + 1) + ")");
+            executor.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName()
+                    + " has been teleported to the top! (Y: " + (highestY + 1) + ")");
         }
     }
 
     private int findHighestNonAirBlock(World world, int x, int z) {
         // Commencer par le point le plus haut du monde et descendre
         int maxHeight = world.getMaxHeight() - 1;
-        
+
         for (int y = maxHeight; y > 0; y--) {
             Block block = world.getBlockAt(x, y, z);
-            
+
             // Vérifier si le bloc n'est pas de l'air
             if (block.getType() != Material.AIR) {
                 return y; // Retourner la hauteur du bloc solide

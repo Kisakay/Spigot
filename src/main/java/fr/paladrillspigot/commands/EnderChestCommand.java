@@ -5,24 +5,29 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public class EnderChestCommand implements CommandExecutor {
-    
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
-    
+
+    public static String globalPrefix;
+
+    public EnderChestCommand(JavaPlugin plugin) {
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!(sender instanceof Player)) {
             sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be executed by a player.");
             return true;
         }
-        
+
         Player player = (Player) sender;
-        
+
         // Open the player's enderchest inventory
         player.openInventory(player.getEnderChest());
         player.sendMessage(globalPrefix + ChatColor.GREEN + " Your enderchest has been opened!");
-        
+
         return true;
     }
 }

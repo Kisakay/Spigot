@@ -107,8 +107,7 @@ public class BackpackCommand implements CommandExecutor, Listener {
     // Map pour stocker quel joueur regarde le backpack de qui
     private Map<UUID, UUID> viewingBackpacks;
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
-            + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
 
     public BackpackCommand() {
         PalaDrillSpigot plugin = PalaDrillSpigot.getInstance();
@@ -119,7 +118,7 @@ public class BackpackCommand implements CommandExecutor, Listener {
         this.gson = new GsonBuilder().setPrettyPrinting().create();
         this.backpackData = new HashMap<>();
         this.viewingBackpacks = new HashMap<>();
-
+        BackpackCommand.globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
         // Create directory if it doesn't exist
         if (!dataFolder.exists()) {
             dataFolder.mkdirs();

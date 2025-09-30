@@ -10,11 +10,15 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public class BottomCommand implements CommandExecutor {
 
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill"
-            + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
+
+    public BottomCommand(JavaPlugin plugin) {
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -31,10 +35,12 @@ public class BottomCommand implements CommandExecutor {
             return true;
         }
 
-        // Si un argument est fourni, vérifie la permission pour téléporter un autre joueur
+        // Si un argument est fourni, vérifie la permission pour téléporter un autre
+        // joueur
         if (args.length == 1) {
             if (!player.hasPermission("paladrill.bottom.others")) {
-                player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to teleport other players to the bottom.");
+                player.sendMessage(globalPrefix + ChatColor.RED
+                        + " You don't have permission to teleport other players to the bottom.");
                 return true;
             }
 
@@ -58,7 +64,7 @@ public class BottomCommand implements CommandExecutor {
     private void teleportToBottom(Player target, Player executor) {
         Location currentLocation = target.getLocation();
         World world = currentLocation.getWorld();
-        
+
         if (world == null) {
             executor.sendMessage(globalPrefix + ChatColor.RED + " Unable to determine the world.");
             return;
@@ -69,8 +75,8 @@ public class BottomCommand implements CommandExecutor {
         int lowestY = findLowestNonAirBlock(world, x, z);
 
         if (lowestY == -1) {
-            executor.sendMessage(globalPrefix + ChatColor.RED + " No solid block found below " + 
-                (target.equals(executor) ? "you" : target.getName()) + ".");
+            executor.sendMessage(globalPrefix + ChatColor.RED + " No solid block found below " +
+                    (target.equals(executor) ? "you" : target.getName()) + ".");
             return;
         }
 
@@ -84,20 +90,23 @@ public class BottomCommand implements CommandExecutor {
 
         // Messages appropriés
         if (target.equals(executor)) {
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the bottom! (Y: " + (lowestY + 1) + ")");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the bottom! (Y: "
+                    + (lowestY + 1) + ")");
         } else {
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the bottom by " + executor.getName() + "! (Y: " + (lowestY + 1) + ")");
-            executor.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + " has been teleported to the bottom! (Y: " + (lowestY + 1) + ")");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " You have been teleported to the bottom by "
+                    + executor.getName() + "! (Y: " + (lowestY + 1) + ")");
+            executor.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName()
+                    + " has been teleported to the bottom! (Y: " + (lowestY + 1) + ")");
         }
     }
 
     private int findLowestNonAirBlock(World world, int x, int z) {
         // Commencer par le point le plus bas du monde et monter
         int maxHeight = world.getMaxHeight() - 1;
-        
+
         for (int y = 0; y < maxHeight; y++) {
             Block block = world.getBlockAt(x, y, z);
-            
+
             // Vérifier si le bloc n'est pas de l'air
             if (block.getType() != Material.AIR) {
                 return y; // Retourner la hauteur du bloc solide le plus bas

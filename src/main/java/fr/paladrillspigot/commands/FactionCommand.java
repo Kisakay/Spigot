@@ -5,8 +5,14 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
 public class FactionCommand implements CommandExecutor {
-    public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
+    public static String globalPrefix;
+
+    public FactionCommand(JavaPlugin plugin) {
+        globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -30,7 +36,7 @@ public class FactionCommand implements CommandExecutor {
         Player player = (Player) sender;
         String worldName = player.getWorld().getName();
 
-        if(!worldName.equals("lobby")){
+        if (!worldName.equals("lobby")) {
             player.sendMessage(globalPrefix + ChatColor.RED + " You can't go anywhere if you are not on the lobby!");
             return true;
         }
