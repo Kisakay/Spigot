@@ -76,6 +76,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         this.getServer().getPluginManager().registerEvents(new OnDamage(), this);
         this.getServer().getPluginManager().registerEvents(new OnPlayerJoin(), this);
         this.getServer().getPluginManager().registerEvents(new OnPlayerDeath(), this);
+        this.getServer().getPluginManager().registerEvents(new OnPlayerCommand(), this);
     }
 
     public static PalaDrillSpigot getInstance() {

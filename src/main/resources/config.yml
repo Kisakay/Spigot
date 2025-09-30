@@ -50,3 +50,6 @@ TNT-Keep-Effect: true
 #NOTE: Keep this to false if you keep explosions enabled!
 Creeper-Keep-Sound: true
 TNT-Keep-Sound: true
+
+anti_@e: true
+anti_@e_msg: "⚠️ This command is too dangerous! Using @e is forbidden on the server. You can be banned or kicked."
