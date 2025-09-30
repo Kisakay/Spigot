@@ -27,6 +27,8 @@ public class PaladrillCommand implements CommandExecutor {
             sender.sendMessage(globalPrefix + ChatColor.YELLOW + " Available commands:");
             sender.sendMessage(
                     ChatColor.GREEN + " /paladrill reload " + ChatColor.WHITE + "- Reload plugin configuration");
+            sender.sendMessage(
+                    ChatColor.GREEN + " /paladrill version " + ChatColor.WHITE + "- Show plugin version");
             return true;
         }
 
@@ -34,7 +36,17 @@ public class PaladrillCommand implements CommandExecutor {
             return handleReloadCommand(sender, plugin);
         }
 
+        if (args[0].equalsIgnoreCase("version")) {
+            return handleVersionCommand(sender, plugin);
+        }
+
         sender.sendMessage(globalPrefix + ChatColor.RED + " Unknown command! Use /paladrill for help.");
+        return true;
+    }
+
+    private boolean handleVersionCommand(CommandSender sender, PalaDrillSpigot plugin) {
+        String version = plugin.getDescription().getVersion();
+        sender.sendMessage(globalPrefix + ChatColor.AQUA + " Plugin version: " + ChatColor.WHITE + version);
         return true;
     }
 
