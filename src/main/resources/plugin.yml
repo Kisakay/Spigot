@@ -134,6 +134,11 @@ commands:
     usage: /<command>
     aliases: [enbasla, bas]
     permission: paladrill.bottom
+  killhostile:
+    description: kill all hostile mobs in your world
+    usage: /<command>
+    permission: paladrill.killhostile
+    aliases: [kh, killhostiles, clearmobs, clearmob, killmobs, killmob]
 
 permissions:
   paladrillspigot.warp.*:
