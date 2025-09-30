@@ -10,27 +10,27 @@ import org.bukkit.entity.Player;
 public class SpeedCommand implements CommandExecutor {
     public static String globalPrefix = ChatColor.DARK_GREEN + "[" + ChatColor.GREEN + "PalaDrill" + ChatColor.DARK_GREEN + "]";
     
-    // Vitesses par défaut de Minecraft
+    // Default Minecraft speeds
     private static final float DEFAULT_WALK_SPEED = 0.2f;
     private static final float DEFAULT_FLY_SPEED = 0.1f;
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        // Vérifier si l'expéditeur est un joueur
+        // Check if sender is a player
         if (!(sender instanceof Player)) {
-            sender.sendMessage(globalPrefix + ChatColor.RED + " Cette commande ne peut être utilisée que par les joueurs!");
+            sender.sendMessage(globalPrefix + ChatColor.RED + " This command can only be used by players!");
             return true;
         }
 
         Player player = (Player) sender;
 
-        // Vérifier les permissions
+        // Check permissions
         if (!player.hasPermission("paladrill.speed")) {
-            player.sendMessage(globalPrefix + ChatColor.RED + " Vous n'avez pas la permission d'utiliser cette commande!");
+            player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to use this command!");
             return true;
         }
 
-        // Afficher l'aide si aucun argument
+        // Show usage if no arguments
         if (args.length == 0) {
             showUsage(player);
             return true;
@@ -48,24 +48,24 @@ public class SpeedCommand implements CommandExecutor {
             case "check":
                 return handleCheckSpeed(player, args);
             default:
-                // Si c'est un nombre, on considère que c'est l'ancienne syntaxe (compatibilité)
+                // If it's a number, treat it as legacy syntax
                 return handleLegacySpeed(player, args);
         }
     }
 
     private void showUsage(Player player) {
-        player.sendMessage(globalPrefix + ChatColor.YELLOW + " === Commandes de vitesse ===");
-        player.sendMessage(ChatColor.YELLOW + " /speed walk <0-10> [joueur] " + ChatColor.GRAY + "- Changer la vitesse de marche");
-        player.sendMessage(ChatColor.YELLOW + " /speed fly <0-10> [joueur] " + ChatColor.GRAY + "- Changer la vitesse de vol");
-        player.sendMessage(ChatColor.YELLOW + " /speed reset [joueur] " + ChatColor.GRAY + "- Remettre les vitesses par défaut");
-        player.sendMessage(ChatColor.YELLOW + " /speed check [joueur] " + ChatColor.GRAY + "- Vérifier les vitesses actuelles");
-        player.sendMessage(ChatColor.GRAY + " Vitesse actuelle de marche: " + formatSpeed(player.getWalkSpeed()));
-        player.sendMessage(ChatColor.GRAY + " Vitesse actuelle de vol: " + formatSpeed(player.getFlySpeed()));
+        player.sendMessage(globalPrefix + ChatColor.YELLOW + " === Speed Commands ===");
+        player.sendMessage(ChatColor.YELLOW + " /speed walk <0-10> [player] " + ChatColor.GRAY + "- Change walk speed");
+        player.sendMessage(ChatColor.YELLOW + " /speed fly <0-10> [player] " + ChatColor.GRAY + "- Change fly speed");
+        player.sendMessage(ChatColor.YELLOW + " /speed reset [player] " + ChatColor.GRAY + "- Reset speeds to default");
+        player.sendMessage(ChatColor.YELLOW + " /speed check [player] " + ChatColor.GRAY + "- Check current speeds");
+        player.sendMessage(ChatColor.GRAY + " Current walk speed: " + formatSpeed(player.getWalkSpeed()));
+        player.sendMessage(ChatColor.GRAY + " Current fly speed: " + formatSpeed(player.getFlySpeed()));
     }
 
     private boolean handleWalkSpeed(Player player, String[] args) {
         if (args.length < 2) {
-            player.sendMessage(globalPrefix + ChatColor.RED + " Usage: /speed walk <0-10> [joueur]");
+            player.sendMessage(globalPrefix + ChatColor.RED + " Usage: /speed walk <0-10> [player]");
             return true;
         }
 
@@ -76,13 +76,13 @@ public class SpeedCommand implements CommandExecutor {
         if (target == null) return true;
 
         target.setWalkSpeed(speed / 10.0f);
-        sendSpeedMessage(player, target, "marche", formatSpeed(target.getWalkSpeed()));
+        sendSpeedMessage(player, target, "walk", formatSpeed(target.getWalkSpeed()));
         return true;
     }
 
     private boolean handleFlySpeed(Player player, String[] args) {
         if (args.length < 2) {
-            player.sendMessage(globalPrefix + ChatColor.RED + " Usage: /speed fly <0-10> [joueur]");
+            player.sendMessage(globalPrefix + ChatColor.RED + " Usage: /speed fly <0-10> [player]");
             return true;
         }
 
@@ -93,7 +93,7 @@ public class SpeedCommand implements CommandExecutor {
         if (target == null) return true;
 
         target.setFlySpeed(speed / 10.0f);
-        sendSpeedMessage(player, target, "vol", formatSpeed(target.getFlySpeed()));
+        sendSpeedMessage(player, target, "fly", formatSpeed(target.getFlySpeed()));
         return true;
     }
 
@@ -105,10 +105,10 @@ public class SpeedCommand implements CommandExecutor {
         target.setFlySpeed(DEFAULT_FLY_SPEED);
 
         if (target.equals(player)) {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Vos vitesses ont été remises par défaut!");
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " Your speeds have been reset to default!");
         } else {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Les vitesses de " + target.getName() + " ont été remises par défaut!");
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " Vos vitesses ont été remises par défaut par " + player.getName() + "!");
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + "'s speeds have been reset to default!");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " Your speeds have been reset to default by " + player.getName() + "!");
         }
         return true;
     }
@@ -117,14 +117,13 @@ public class SpeedCommand implements CommandExecutor {
         Player target = getTargetPlayer(player, args, 1);
         if (target == null) return true;
 
-        String targetName = target.equals(player) ? "Vos" : target.getName() + "'s";
-        player.sendMessage(globalPrefix + ChatColor.AQUA + " " + targetName + " vitesses:");
-        player.sendMessage(ChatColor.GRAY + " Marche: " + formatSpeed(target.getWalkSpeed()));
-        player.sendMessage(ChatColor.GRAY + " Vol: " + formatSpeed(target.getFlySpeed()));
+        String targetName = target.equals(player) ? "Your" : target.getName() + "'s";
+        player.sendMessage(globalPrefix + ChatColor.AQUA + " " + targetName + " speeds:");
+        player.sendMessage(ChatColor.GRAY + " Walk: " + formatSpeed(target.getWalkSpeed()));
+        player.sendMessage(ChatColor.GRAY + " Fly: " + formatSpeed(target.getFlySpeed()));
         return true;
     }
 
-    // Compatibilité avec l'ancienne syntaxe /speed <nombre>
     private boolean handleLegacySpeed(Player player, String[] args) {
         float speed = parseSpeed(player, args[0]);
         if (speed == -1) return true;
@@ -139,10 +138,10 @@ public class SpeedCommand implements CommandExecutor {
         target.setFlySpeed(flySpeed);
 
         if (target.equals(player)) {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Vitesse définie à " + speed + "!");
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " Speed set to " + speed + "!");
         } else {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Vitesse de " + target.getName() + " définie à " + speed + "!");
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " Votre vitesse a été définie à " + speed + " par " + player.getName() + "!");
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + "'s speed set to " + speed + "!");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " Your speed has been set to " + speed + " by " + player.getName() + "!");
         }
         return true;
     }
@@ -151,30 +150,30 @@ public class SpeedCommand implements CommandExecutor {
         try {
             float speed = Float.parseFloat(speedStr);
             if (speed < 0 || speed > 10) {
-                player.sendMessage(globalPrefix + ChatColor.RED + " La vitesse doit être entre 0 et 10!");
+                player.sendMessage(globalPrefix + ChatColor.RED + " Speed must be between 0 and 10!");
                 return -1;
             }
             return speed;
         } catch (NumberFormatException e) {
-            player.sendMessage(globalPrefix + ChatColor.RED + " Valeur de vitesse invalide! Utilisez un nombre entre 0 et 10.");
+            player.sendMessage(globalPrefix + ChatColor.RED + " Invalid speed value! Use a number between 0 and 10.");
             return -1;
         }
     }
 
     private Player getTargetPlayer(Player player, String[] args, int playerArgIndex) {
         if (args.length <= playerArgIndex) {
-            return player; // Pas de joueur spécifié, utiliser le joueur actuel
+            return player; // No player specified, use the current player
         }
 
-        // Vérifier les permissions pour modifier les autres joueurs
+        // Check permission to modify others
         if (!player.hasPermission("paladrill.speed.others")) {
-            player.sendMessage(globalPrefix + ChatColor.RED + " Vous n'avez pas la permission de modifier la vitesse des autres joueurs!");
+            player.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to modify other players' speeds!");
             return null;
         }
 
         Player target = Bukkit.getPlayer(args[playerArgIndex]);
         if (target == null) {
-            player.sendMessage(globalPrefix + ChatColor.RED + " Joueur '" + args[playerArgIndex] + "' non trouvé ou hors ligne!");
+            player.sendMessage(globalPrefix + ChatColor.RED + " Player '" + args[playerArgIndex] + "' not found or offline!");
             return null;
         }
 
@@ -183,10 +182,10 @@ public class SpeedCommand implements CommandExecutor {
 
     private void sendSpeedMessage(Player player, Player target, String speedType, String speedValue) {
         if (target.equals(player)) {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Vitesse de " + speedType + " définie à " + speedValue + "!");
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " " + speedType + " speed set to " + speedValue + "!");
         } else {
-            player.sendMessage(globalPrefix + ChatColor.GREEN + " Vitesse de " + speedType + " de " + target.getName() + " définie à " + speedValue + "!");
-            target.sendMessage(globalPrefix + ChatColor.GREEN + " Votre vitesse de " + speedType + " a été définie à " + speedValue + " par " + player.getName() + "!");
+            player.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + "'s " + speedType + " speed set to " + speedValue + "!");
+            target.sendMessage(globalPrefix + ChatColor.GREEN + " Your " + speedType + " speed has been set to " + speedValue + " by " + player.getName() + "!");
         }
     }
 
