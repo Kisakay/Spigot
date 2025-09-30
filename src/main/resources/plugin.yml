@@ -59,6 +59,7 @@ commands:
     description: Open your backpack
     usage: /<command>
     permission: paladrillspigot.bp
+    aliases: [bp, bag, b]
   rtp:
     description: Random Teleport onto the map
     usage: /<command>
