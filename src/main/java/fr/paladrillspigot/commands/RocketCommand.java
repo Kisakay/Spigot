@@ -10,13 +10,17 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 
-public class RocketCommand implements CommandExecutor {
-    
-    public static String globalPrefix;
+import fr.paladrillspigot.PalaDrillSpigot;
 
-    public RocketCommand(JavaPlugin plugin) {
+public class RocketCommand implements CommandExecutor {
+
+    public static String globalPrefix;
+    private final JavaPlugin plugin;
+
+    public RocketCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
-    }    
+    }
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -25,9 +29,9 @@ public class RocketCommand implements CommandExecutor {
             sender.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to use this command!");
             return true;
         }
-        
+
         Player target;
-        
+
         // Determine target player
         if (args.length == 0) {
             // Rocket self (only if sender is player)
@@ -39,21 +43,23 @@ public class RocketCommand implements CommandExecutor {
         } else {
             // Rocket another player
             if (!sender.hasPermission("paladrill.rocket.others")) {
-                sender.sendMessage(globalPrefix + ChatColor.RED + " You don't have permission to rocket other players!");
+                sender.sendMessage(
+                        globalPrefix + ChatColor.RED + " You don't have permission to rocket other players!");
                 return true;
             }
-            
+
             target = Bukkit.getPlayer(args[0]);
             if (target == null) {
-                sender.sendMessage(globalPrefix + ChatColor.RED + " Player '" + args[0] + "' not found or is not online!");
+                sender.sendMessage(
+                        globalPrefix + ChatColor.RED + " Player '" + args[0] + "' not found or is not online!");
                 return true;
             }
         }
-        
+
         // Launch the player
         Vector velocity = new Vector(0, 2.5, 0); // Adjust height as needed
         target.setVelocity(velocity);
-        
+
         // Play sound effect
         try {
             target.getWorld().playSound(target.getLocation(), Sound.ENTITY_FIREWORK_LAUNCH, 1.0f, 1.0f);
@@ -65,15 +71,16 @@ public class RocketCommand implements CommandExecutor {
                 // No sound if neither work
             }
         }
-        
+
         // Send messages
         if (sender instanceof Player && target.equals(sender)) {
             target.sendMessage(globalPrefix + ChatColor.GREEN + " Whoosh! You've been rocketed into the sky!");
         } else {
-            sender.sendMessage(globalPrefix + ChatColor.GREEN + " " + target.getName() + " has been rocketed into the sky!");
+            sender.sendMessage(
+                    globalPrefix + ChatColor.GREEN + " " + target.getName() + " has been rocketed into the sky!");
             target.sendMessage(globalPrefix + ChatColor.YELLOW + " You've been rocketed by " + sender.getName() + "!");
         }
-        
+
         return true;
     }
 }

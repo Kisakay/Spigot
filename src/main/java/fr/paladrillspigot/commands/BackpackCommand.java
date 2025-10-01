@@ -112,7 +112,7 @@ public class BackpackCommand implements CommandExecutor, Listener {
     public BackpackCommand() {
         PalaDrillSpigot plugin = PalaDrillSpigot.getInstance();
 
-        this.plugin = plugin;
+        this.plugin = PalaDrillSpigot.getInstance();
         this.dataFolder = new File(plugin.getDataFolder(), "backpacks");
         this.backpackFile = new File(dataFolder, "backpacks.json");
         this.gson = new GsonBuilder().setPrettyPrinting().create();

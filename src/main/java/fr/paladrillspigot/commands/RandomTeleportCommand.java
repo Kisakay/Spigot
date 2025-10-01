@@ -28,7 +28,7 @@ public class RandomTeleportCommand implements CommandExecutor {
 
     public static String globalPrefix;
 
-    public RandomTeleportCommand(JavaPlugin plugin) {
+    public RandomTeleportCommand() {
         this.plugin = PalaDrillSpigot.getInstance();
         this.random = new Random();
         this.cooldowns = new HashMap<>();

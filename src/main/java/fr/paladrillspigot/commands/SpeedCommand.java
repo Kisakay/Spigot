@@ -7,13 +7,14 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class SpeedCommand implements CommandExecutor {
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public SpeedCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public SpeedCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }    
     // Default Minecraft speeds

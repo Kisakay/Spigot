@@ -7,14 +7,15 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.*;
 import org.bukkit.plugin.java.JavaPlugin;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class KillHostile implements CommandExecutor {
 
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public KillHostile(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public KillHostile() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 

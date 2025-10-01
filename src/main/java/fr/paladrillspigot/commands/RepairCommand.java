@@ -9,13 +9,14 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class RepairCommand implements CommandExecutor {
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public RepairCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public RepairCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 

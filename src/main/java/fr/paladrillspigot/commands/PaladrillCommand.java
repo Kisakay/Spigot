@@ -10,8 +10,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class PaladrillCommand implements CommandExecutor {
 
     public static String globalPrefix;
-
+    private final JavaPlugin plugin;
     public PaladrillCommand(JavaPlugin plugin) {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 
@@ -59,6 +60,8 @@ public class PaladrillCommand implements CommandExecutor {
         try {
             // ✅ RELOAD SIMPLE DE LA CONFIG
             plugin.reloadConfig();
+            this.plugin.reloadConfig();
+            plugin.config = plugin.getConfig();
 
             sender.sendMessage(
                     globalPrefix + ChatColor.GREEN + " Plugin configuration has been reloaded successfully!");

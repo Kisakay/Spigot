@@ -18,6 +18,7 @@ import java.io.*;
 import java.lang.reflect.Type;
 import java.util.*;
 import java.util.stream.Collectors;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class WarpCommand implements CommandExecutor, TabCompleter {
 
@@ -28,8 +29,8 @@ public class WarpCommand implements CommandExecutor, TabCompleter {
     private final Gson gson;
     private Map<String, WarpData> warps;
 
-    public WarpCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public WarpCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         this.warpsFile = new File(plugin.getDataFolder(), "warps.json");
         this.gson = new GsonBuilder().setPrettyPrinting().create();
         this.warps = new HashMap<>();

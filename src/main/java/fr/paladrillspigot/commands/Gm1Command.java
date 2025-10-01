@@ -7,13 +7,14 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.GameMode;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class Gm1Command implements CommandExecutor {
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public Gm1Command(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public Gm1Command() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 

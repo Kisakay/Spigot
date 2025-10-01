@@ -8,14 +8,15 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.plugin.java.JavaPlugin;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class TrashCommand implements CommandExecutor {
 
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public TrashCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public TrashCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 

@@ -13,14 +13,15 @@ import org.bukkit.inventory.Recipe;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Iterator;
+import fr.paladrillspigot.PalaDrillSpigot;
 
 public class FurnaceCommand implements CommandExecutor {
 
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public FurnaceCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public FurnaceCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 

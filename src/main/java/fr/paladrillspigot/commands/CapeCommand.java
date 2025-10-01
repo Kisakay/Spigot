@@ -19,8 +19,8 @@ public class CapeCommand implements CommandExecutor {
     public static String globalPrefix;
     private final JavaPlugin plugin;
 
-    public CapeCommand(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public CapeCommand() {
+        this.plugin = PalaDrillSpigot.getInstance();
         globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
     }
 
