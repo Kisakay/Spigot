@@ -13,8 +13,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.io.BukkitObjectInputStream;
+import org.bukkit.util.io.BukkitObjectOutputStream;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -22,77 +23,52 @@ import com.google.gson.reflect.TypeToken;
 
 import fr.paladrillspigot.PalaDrillSpigot;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.lang.reflect.Type;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 public class BackpackCommand implements CommandExecutor, Listener {
 
-    // Custom class to serialize ItemStacks safely
+    // Classe pour sérialiser les ItemStacks avec tous leurs NBT tags
     public static class SerializableItem {
-        public String material;
-        public int amount;
-        public String displayName;
-        public List<String> lore;
-        public short durability;
+        public String base64Data;
 
         public SerializableItem() {
         }
 
         public SerializableItem(ItemStack item) {
             if (item == null || item.getType() == Material.AIR) {
-                this.material = "AIR";
-                this.amount = 0;
+                this.base64Data = null;
                 return;
             }
 
-            this.material = item.getType().name();
-            this.amount = item.getAmount();
-            this.durability = item.getDurability();
-
-            ItemMeta meta = item.getItemMeta();
-            if (meta != null) {
-                if (meta.hasDisplayName()) {
-                    this.displayName = meta.getDisplayName();
-                }
-                if (meta.hasLore()) {
-                    this.lore = meta.getLore();
-                }
+            try {
+                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                BukkitObjectOutputStream dataOutput = new BukkitObjectOutputStream(outputStream);
+                dataOutput.writeObject(item);
+                dataOutput.close();
+                
+                this.base64Data = Base64.getEncoder().encodeToString(outputStream.toByteArray());
+            } catch (Exception e) {
+                e.printStackTrace();
+                this.base64Data = null;
             }
         }
 
         public ItemStack toItemStack() {
-            if (material == null || material.equals("AIR") || amount <= 0) {
+            if (base64Data == null || base64Data.isEmpty()) {
                 return null;
             }
 
             try {
-                Material mat = Material.valueOf(material);
-                ItemStack item = new ItemStack(mat, amount);
-                item.setDurability(durability);
-
-                if (displayName != null || lore != null) {
-                    ItemMeta meta = item.getItemMeta();
-                    if (meta != null) {
-                        if (displayName != null) {
-                            meta.setDisplayName(displayName);
-                        }
-                        if (lore != null) {
-                            meta.setLore(lore);
-                        }
-                        item.setItemMeta(meta);
-                    }
-                }
-
+                byte[] data = Base64.getDecoder().decode(base64Data);
+                ByteArrayInputStream inputStream = new ByteArrayInputStream(data);
+                BukkitObjectInputStream dataInput = new BukkitObjectInputStream(inputStream);
+                ItemStack item = (ItemStack) dataInput.readObject();
+                dataInput.close();
                 return item;
-            } catch (IllegalArgumentException e) {
-                // Material doesn't exist, return null
+            } catch (Exception e) {
+                e.printStackTrace();
                 return null;
             }
         }
@@ -119,6 +95,7 @@ public class BackpackCommand implements CommandExecutor, Listener {
         this.backpackData = new HashMap<>();
         this.viewingBackpacks = new HashMap<>();
         BackpackCommand.globalPrefix = plugin.getConfig().getString("plugin_prefix", "§2[§aPalaDrill§2] §r");
+        
         // Create directory if it doesn't exist
         if (!dataFolder.exists()) {
             dataFolder.mkdirs();
@@ -134,7 +111,7 @@ public class BackpackCommand implements CommandExecutor, Listener {
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!(sender instanceof Player)) {
-                  sender.sendMessage(globalPrefix + ChatColor.RED + plugin.getConfig().getString("lang.commmand_only_player", "§c⚠️ This command can only be executed by a player!"));
+            sender.sendMessage(globalPrefix + ChatColor.RED + plugin.getConfig().getString("lang.commmand_only_player", "§c⚠️ This command can only be executed by a player!"));
             return true;
         }
 
