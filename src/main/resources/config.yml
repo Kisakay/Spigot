@@ -53,3 +53,10 @@ TNT-Keep-Sound: true
 
 anti_@e: true
 anti_@e_msg: "⚠️ This command is too dangerous! Using @e is forbidden on the server. You can be banned or kicked."
+
+antispam:
+  enabled: true
+  interval: 1200
+  similarity_threshold: 0.85
+  message_warning: "§cYou send messages too fastly, wait a few before sending a new one."
+  duplicate_warning: "§cPlease avoid sending duplicate or similar messages."
