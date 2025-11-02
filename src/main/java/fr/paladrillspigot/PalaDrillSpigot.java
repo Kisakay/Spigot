@@ -36,13 +36,16 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
             capesFolder.mkdirs();
         }
 
-        getLogger().info(capesFolder.toString());
         File defaultCape = new File(capesFolder, "default.png");
         if (!defaultCape.exists()) {
-            saveResource("default.png", false);
+            saveResource("capes/default.png", false);
+
+            File saved = new File(getDataFolder(), "capes/default.png");
+            if (!saved.exists()) {
+                getLogger().warning("Impossible to copy-past the cape into the Plugins folder");
+            }
         }
 
-        saveDefaultConfig();
         capeManager = new CapeManager(this);
 
         int port = getConfig().getInt("web-server.port", 8080);

@@ -26,16 +26,16 @@ public class CapeWebServer {
             server.createContext("/mon-api", new ApiHandler());
             server.setExecutor(null);
             server.start();
-            plugin.getLogger().info("Serveur web démarré sur le port " + port);
+            plugin.getLogger().info("PalaGuard listening on:" + port);
         } catch (IOException e) {
-            plugin.getLogger().severe("Impossible de démarrer le serveur web: " + e.getMessage());
+            plugin.getLogger().severe("Impossible to start the PalaGuard webserver: " + e.getMessage());
         }
     }
     
     public void stop() {
         if (server != null) {
             server.stop(0);
-            plugin.getLogger().info("Serveur web arrêté");
+            plugin.getLogger().info("WebServer stopped");
         }
     }
     
