@@ -54,6 +54,7 @@ public class CapeWebServer {
                 os.close();
                 plugin.getLogger().info("UUID: " + uuid + " asked cape");
             } catch (Exception e) {
+                plugin.getLogger().info(e.toString());
                 sendError(exchange, 500, "Cape not found");
             }
         }

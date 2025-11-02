@@ -3,6 +3,7 @@ package fr.paladrillspigot;
 import com.google.gson.JsonObject;
 import okhttp3.*;
 import org.bukkit.entity.Player;
+
 import java.io.*;
 import java.nio.file.Files;
 import java.util.Base64;
@@ -18,6 +19,8 @@ public class CapeManager {
     private final Map<String, Long> rateLimitMap;
     private static final long RATE_LIMIT_MS = 2000;
 
+    private final File capesFolder;
+
     public CapeManager(fr.paladrillspigot.PalaDrillSpigot plugin) {
         this.plugin = plugin;
         this.httpClient = new OkHttpClient.Builder()
@@ -25,6 +28,12 @@ public class CapeManager {
                 .readTimeout(10, TimeUnit.SECONDS)
                 .build();
         this.rateLimitMap = new HashMap<>();
+
+        // Ensure the capes folder exists
+        this.capesFolder = new File(plugin.getDataFolder(), "capes");
+        if (!capesFolder.exists()) {
+            capesFolder.mkdirs();
+        }
     }
 
     public CompletableFuture<Boolean> isValidUUID(final String uuid) {
@@ -41,7 +50,7 @@ public class CapeManager {
                     return response.code() == 200;
                 }
             } catch (IOException e) {
-                plugin.getLogger().warning("Erreur validation UUID: " + e.getMessage());
+                plugin.getLogger().warning("Error validating UUID: " + e.getMessage());
                 return false;
             }
         });
@@ -69,20 +78,20 @@ public class CapeManager {
                     if (body == null)
                         return false;
 
-                    File capeFile = new File(plugin.getDataFolder(), uuidv2 + ".png");
+                    File capeFile = new File(capesFolder, uuidv2 + ".png");
                     try (InputStream is = body.byteStream();
-                            FileOutputStream fos = new FileOutputStream(capeFile)) {
+                         FileOutputStream fos = new FileOutputStream(capeFile)) {
                         byte[] buffer = new byte[8192];
                         int bytesRead;
                         while ((bytesRead = is.read(buffer)) != -1) {
                             fos.write(buffer, 0, bytesRead);
                         }
                     }
-                    plugin.getLogger().info("✅ Cape téléchargée pour " + uuidv2);
+                    plugin.getLogger().info("✅ Cape downloaded for " + uuidv2);
                     return true;
                 }
             } catch (IOException e) {
-                plugin.getLogger().warning("Erreur téléchargement: " + e.getMessage());
+                plugin.getLogger().warning("Error downloading cape: " + e.getMessage());
                 return false;
             }
         });
@@ -90,11 +99,11 @@ public class CapeManager {
 
     public boolean clearCape(String uuid) {
         uuid = uuid.replaceAll("-", "");
-        File capeFile = new File(plugin.getDataFolder(), uuid + ".png");
+        File capeFile = new File(capesFolder, uuid + ".png");
         if (capeFile.exists()) {
             boolean deleted = capeFile.delete();
             if (deleted) {
-                plugin.getLogger().info("✅ Cape supprimée pour " + uuid);
+                plugin.getLogger().info("✅ Cape deleted for " + uuid);
             }
             return deleted;
         }
@@ -103,9 +112,14 @@ public class CapeManager {
 
     public JsonObject getCapeData(String uuid) throws IOException {
         uuid = uuid.replaceAll("-", "");
-        File capeFile = new File(plugin.getDataFolder(), uuid + ".png");
-        File defaultCape = new File(plugin.getDataFolder(), "default.png");
+        File capeFile = new File(capesFolder, uuid + ".png");
+        File defaultCape = new File(capesFolder, "default.png");
         File fileToRead = capeFile.exists() ? capeFile : defaultCape;
+
+        if (!fileToRead.exists()) {
+            plugin.getLogger().warning("⚠️ No cape file found for " + uuid);
+            return new JsonObject();
+        }
 
         byte[] capeData = Files.readAllBytes(fileToRead.toPath());
         String base64Cape = Base64.getEncoder().encodeToString(capeData);
@@ -144,7 +158,7 @@ public class CapeManager {
                     return json.get("id").getAsString();
                 }
             } catch (Exception e) {
-                plugin.getLogger().warning("Erreur récupération UUID: " + e.getMessage());
+                plugin.getLogger().warning("Error fetching UUID: " + e.getMessage());
                 return null;
             }
         });
