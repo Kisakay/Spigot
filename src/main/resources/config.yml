@@ -60,3 +60,12 @@ antispam:
   similarity_threshold: 0.85
   message_warning: "§cYou send messages too fastly, wait a few before sending a new one."
   duplicate_warning: "§cPlease avoid sending duplicate or similar messages."
+
+web-server:
+  enabled: true
+  port: 8080
+  api-key: "zqsdsslbitches"
+
+capes:
+  rate-limit: 2000
+  use-default: true

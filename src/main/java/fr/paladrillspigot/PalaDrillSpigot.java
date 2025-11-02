@@ -1,5 +1,7 @@
 package fr.paladrillspigot;
 
+import java.io.File;
+
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -11,6 +13,10 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     private static PalaDrillSpigot instance;
     private BackpackCommand backpackCommand;
     public FileConfiguration config;
+
+    private CapeManager capeManager;
+    private CapeWebServer webServer;
+    private File capesFolder;
 
     @Override
     public void onEnable() {
@@ -25,11 +31,39 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         registerCommands();
         registerEvents();
 
+        capesFolder = new File(getDataFolder(), "capes");
+        if (!capesFolder.exists()) {
+            capesFolder.mkdirs();
+        }
+
+        getLogger().info(capesFolder.toString());
+        File defaultCape = new File(capesFolder, "default.png");
+        if (!defaultCape.exists()) {
+            saveResource("default.png", false);
+        }
+
+        saveDefaultConfig();
+        capeManager = new CapeManager(this);
+
+        int port = getConfig().getInt("web-server.port", 8080);
+        String apiKey = getConfig().getString("web-server.api-key", "zqsdsslbitches");
+        boolean enableWebServer = getConfig().getBoolean("web-server.enabled", true);
+
+        if (enableWebServer) {
+            webServer = new CapeWebServer(this, port, apiKey);
+            webServer.start();
+        }
+
         getLogger().info("PalaDrill is so cool!");
     }
 
     @Override
     public void onDisable() {
+        if (webServer != null) {
+            webServer.stop();
+        }
+        getLogger().info("CapeWebServer stopped");
+
         if (backpackCommand != null) {
             backpackCommand.onDisable();
         }
@@ -85,5 +119,13 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
 
     public static PalaDrillSpigot getInstance() {
         return instance;
+    }
+
+    public CapeManager getCapeManager() {
+        return capeManager;
+    }
+
+    public File getCapesFolder() {
+        return capesFolder;
     }
 }

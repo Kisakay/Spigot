@@ -108,7 +108,6 @@ public class BackpackCommand implements CommandExecutor, Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
     }
 
-    @SuppressWarnings("deprecation")
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (!(sender instanceof Player)) {
