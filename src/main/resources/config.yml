@@ -12,7 +12,7 @@ rtp:
 api:
   secure: false
   domain: palasrv.ihorizon.org
-  port: 50995
+  port: 443
   route: changeCape
   key: zqsdsslbitches
 
