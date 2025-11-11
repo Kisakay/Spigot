@@ -23,7 +23,7 @@ public class CapeWebServer {
         try {
             server = HttpServer.create(new InetSocketAddress(port), 0);
             server.createContext("/cape/", new CapeHandler());
-            server.createContext("/mon-api", new ApiHandler());
+            server.createContext("/changeCape", new ApiHandler());
             server.setExecutor(null);
             server.start();
             plugin.getLogger().info("PalaGuard listening on:" + port);
