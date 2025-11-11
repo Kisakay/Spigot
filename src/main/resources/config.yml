@@ -13,7 +13,7 @@ api:
   secure: false
   domain: palasrv.ihorizon.org
   port: 50995
-  route: mon-api
+  route: changeCape
   key: zqsdsslbitches
 
 lobby:
