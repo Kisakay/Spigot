@@ -84,69 +84,69 @@ commands:
     description: View other players' inventories
     usage: /invsee <player>
     aliases: [inv, openinv]
-    permission: paladrill.invsee
+    permission: paladrillspigot.invsee
   speed:
     description: Allows changing movement speed
     usage: /<command>
-    permission: paladrill.speed
+    permission: paladrillspigot.speed
   rocket:
     description: Allows using rocket command
     usage: /<command>
-    permission: paladrill.rocket
+    permission: paladrillspigot.rocket
   trash:
     description: Allows using trash command
     usage: /<command>
-    permission: paladrill.trash
+    permission: paladrillspigot.trash
   repair:
     description: Allows repairing items
     usage: /<command>
-    permission: paladrill.repair
+    permission: paladrillspigot.repair
   fly:
     description: Allows toggling flight
     usage: /<command>
-    permission: paladrill.fly
+    permission: paladrillspigot.fly
   rain:
     description: Changes the weather to the rain
     usage: /<command>
-    permission: paladrill.rain
+    permission: paladrillspigot.rain
   sun:
     description: make the weather clear
     usage: /<command>
-    permission: paladrill.sun
+    permission: paladrillspigot.sun
   lobby:
     description: go on the lobby
     usage: /<command>
     aliases: [hub]
-    permission: paladrill.lobby
+    permission: paladrillspigot.lobby
   top:
     description: go on the the top
     usage: /<command>
-    permission: paladrill.top
+    permission: paladrillspigot.top
   up:
     description: go up
     usage: /<command>
-    permission: paladrill.up
+    permission: paladrillspigot.up
   down:
     description: go down
     usage: /<command>
-    permission: paladrill.down
+    permission: paladrillspigot.down
   warp:
     description: warp cool
     usage: /<command>
-    permission: paladrill.warp
+    permission: paladrillspigot.warp
   craft:
     description: crafting table
     usage: /<command>
-    permission: paladrill.craft
+    permission: paladrillspigot.craft
   bottom:
     description: en bas là
     usage: /<command>
     aliases: [enbasla, bas]
-    permission: paladrill.bottom
+    permission: paladrillspigot.bottom
   killhostile:
     description: kill all hostile mobs in your world
     usage: /<command>
-    permission: paladrill.killhostile
+    permission: paladrillspigot.killhostile
     aliases: [kh, killhostiles, clearmobs, clearmob, killmobs, killmob]
 
 permissions:
