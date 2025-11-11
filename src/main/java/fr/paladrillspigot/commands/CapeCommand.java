@@ -1,5 +1,6 @@
 package fr.paladrillspigot.commands;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -12,6 +13,8 @@ import fr.paladrillspigot.PalaDrillSpigot;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
@@ -40,9 +43,6 @@ public class CapeCommand implements CommandExecutor {
 
         String arg = args[0];
         Player player = (Player) sender;
-        player.sendMessage(globalPrefix + ChatColor.RED + " You entered the argument: " + arg);
-
-        System.out.println(arg);
 
         String protocol = config.getBoolean("api.secure") ? "https://" : "http://";
         String domain = config.getString("api.domain");
@@ -51,8 +51,6 @@ public class CapeCommand implements CommandExecutor {
         String key = config.getString("api.key");
 
         String urlString = protocol + domain + ":" + port + "/" + route;
-
-        URL apiUrl = null;
 
         switch (arg) {
             case "help":
@@ -70,56 +68,128 @@ public class CapeCommand implements CommandExecutor {
                 break;
 
             case "clear":
-                try {
-                    apiUrl = new URL(
-                            urlString + "?capeURL=" + arg + "&uuid=" + player.getUniqueId() + "&key=" + key);
-
-                    HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
-
-                    conn.setRequestMethod("GET");
-                    BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                    String inputLine;
-                    StringBuilder response = new StringBuilder();
-
-                    while ((inputLine = in.readLine()) != null) {
-                        response.append(inputLine);
+                // Send initial message
+                player.sendMessage(globalPrefix + ChatColor.YELLOW + " Processing your request...");
+                
+                // Execute HTTP request asynchronously to avoid blocking the main thread
+                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                    try {
+                        // Only encode capeURL as it may contain special characters
+                        String encodedCapeURL = URLEncoder.encode(arg, StandardCharsets.UTF_8.name());
+                        String uuid = player.getUniqueId().toString();
+                        
+                        String fullUrl = urlString + "?capeURL=" + encodedCapeURL 
+                                + "&uuid=" + uuid + "&key=" + key;
+                        
+                        URL apiUrl = new URL(fullUrl);
+                        HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
+                        conn.setRequestMethod("GET");
+                        conn.setConnectTimeout(10000); // 10 seconds
+                        conn.setReadTimeout(30000); // 30 seconds
+                        
+                        int responseCode = conn.getResponseCode();
+                        
+                        // Read response
+                        try (BufferedReader in = new BufferedReader(new InputStreamReader(
+                                responseCode >= 200 && responseCode < 300 
+                                    ? conn.getInputStream() 
+                                    : conn.getErrorStream()))) {
+                            StringBuilder response = new StringBuilder();
+                            String inputLine;
+                            while ((inputLine = in.readLine()) != null) {
+                                response.append(inputLine);
+                            }
+                            
+                            final String finalResponse = response.toString();
+                            final int finalResponseCode = responseCode;
+                            
+                            // Return to main thread to send message to player
+                            Bukkit.getScheduler().runTask(plugin, () -> {
+                                if (finalResponseCode >= 200 && finalResponseCode < 300) {
+                                    player.sendMessage(globalPrefix + ChatColor.GREEN + " Your custom cape has been reset!");
+                                } else {
+                                    player.sendMessage(globalPrefix + ChatColor.RED + " Error: Failed to reset cape. Please try again.");
+                                    plugin.getLogger().warning("Cape clear API returned error: " + finalResponseCode + " - " + finalResponse);
+                                }
+                                player.sendMessage(globalPrefix + ChatColor.GRAY 
+                                        + " [NOTE] You need to wait for 2 seconds after each new request.");
+                            });
+                        }
+                        conn.disconnect();
+                    } catch (Exception e) {
+                        plugin.getLogger().severe("Error in cape clear command: " + e.getMessage());
+                        e.printStackTrace();
+                        
+                        // Return to main thread to send error message
+                        Bukkit.getScheduler().runTask(plugin, () -> {
+                            player.sendMessage(globalPrefix + ChatColor.RED 
+                                    + " An error occurred while processing your request. Please try again later.");
+                        });
                     }
-
-                    in.close();
-
-                    // System.out.println(response.toString());
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                player.sendMessage(globalPrefix + ChatColor.GRAY
-                        + " [NOTE] You need to wait for 2 seconds after each new request.");
-                player.sendMessage(globalPrefix + ChatColor.RED + " Your custom cape has been reset !");
-
+                });
                 break;
+                
             default:
-                try {
-                    apiUrl = new URL(
-                            urlString + "?capeURL=" + arg + "&uuid=" + player.getUniqueId() + "&key=" + key);
-
-                    HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
-
-                    conn.setRequestMethod("GET");
-                    BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                    String inputLine;
-                    StringBuilder response = new StringBuilder();
-
-                    while ((inputLine = in.readLine()) != null) {
-                        response.append(inputLine);
+                // Send initial message
+                player.sendMessage(globalPrefix + ChatColor.YELLOW + " Processing your cape request...");
+                
+                // Execute HTTP request asynchronously to avoid blocking the main thread
+                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                    try {
+                        // Only encode capeURL as it may contain special characters
+                        String encodedCapeURL = URLEncoder.encode(arg, StandardCharsets.UTF_8.name());
+                        String uuid = player.getUniqueId().toString();
+                        
+                        String fullUrl = urlString + "?capeURL=" + encodedCapeURL 
+                                + "&uuid=" + uuid + "&key=" + key;
+                        
+                        URL apiUrl = new URL(fullUrl);
+                        HttpURLConnection conn = (HttpURLConnection) apiUrl.openConnection();
+                        conn.setRequestMethod("GET");
+                        conn.setConnectTimeout(10000); // 10 seconds
+                        conn.setReadTimeout(30000); // 30 seconds
+                        
+                        int responseCode = conn.getResponseCode();
+                        
+                        // Read response
+                        try (BufferedReader in = new BufferedReader(new InputStreamReader(
+                                responseCode >= 200 && responseCode < 300 
+                                    ? conn.getInputStream() 
+                                    : conn.getErrorStream()))) {
+                            StringBuilder response = new StringBuilder();
+                            String inputLine;
+                            while ((inputLine = in.readLine()) != null) {
+                                response.append(inputLine);
+                            }
+                            
+                            final String finalResponse = response.toString();
+                            final int finalResponseCode = responseCode;
+                            
+                            // Return to main thread to send message to player
+                            Bukkit.getScheduler().runTask(plugin, () -> {
+                                if (finalResponseCode >= 200 && finalResponseCode < 300) {
+                                    player.sendMessage(globalPrefix + ChatColor.GREEN + " Your cape has been updated successfully!");
+                                    player.sendMessage(globalPrefix + ChatColor.GRAY + " Reconnect to see your new cape.");
+                                } else {
+                                    player.sendMessage(globalPrefix + ChatColor.RED + " Error: Failed to update cape. Please check the URL and try again.");
+                                    plugin.getLogger().warning("Cape update API returned error: " + finalResponseCode + " - " + finalResponse);
+                                }
+                                player.sendMessage(globalPrefix + ChatColor.GRAY 
+                                        + " [NOTE] You need to wait for 2 seconds after each new request.");
+                            });
+                        }
+                        conn.disconnect();
+                    } catch (Exception e) {
+                        plugin.getLogger().severe("Error in cape command: " + e.getMessage());
+                        e.printStackTrace();
+                        
+                        // Return to main thread to send error message
+                        Bukkit.getScheduler().runTask(plugin, () -> {
+                            player.sendMessage(globalPrefix + ChatColor.RED 
+                                    + " An error occurred while processing your request. Please check the URL and try again.");
+                        });
                     }
-
-                    in.close();
-
-                    // System.out.println(response.toString());
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-                player.sendMessage(globalPrefix + ChatColor.GRAY
-                        + " [NOTE] You need to wait for 2 seconds after each new request.");
+                });
                 break;
         }
         return true;
