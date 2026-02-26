@@ -67,7 +67,7 @@ public class RepairCommand implements CommandExecutor {
     }
 
     private boolean repairItemInHand(Player player) {
-        ItemStack item = player.getInventory().getItemInMainHand(); // works in 1.12.2
+        ItemStack item = player.getInventory().getItemInHand(); // works in 1.12.2
 
         // Check if item exists
         if (item == null || item.getType() == Material.AIR) {

@@ -62,7 +62,7 @@ public class RocketCommand implements CommandExecutor {
 
         // Play sound effect
         try {
-            target.getWorld().playSound(target.getLocation(), Sound.ENTITY_FIREWORK_LAUNCH, 1.0f, 1.0f);
+            target.getWorld().playSound(target.getLocation(), Sound.FIREWORK_LAUNCH, 1.0f, 1.0f);
         } catch (Exception e) {
             // Fallback for older versions
             try {

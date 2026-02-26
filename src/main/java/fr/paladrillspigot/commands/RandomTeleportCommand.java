@@ -175,10 +175,10 @@ public class RandomTeleportCommand implements CommandExecutor {
         int y = location.getBlockY();
         int z = location.getBlockZ();
 
-        // Check if location is within world border
-        if (!world.getWorldBorder().isInside(location)) {
-            return false;
-        }
+        // // Check if location is within world border
+        // if (!world.getWorldBorder().isInside(location)) {
+        //     return false;
+        // }
 
         // Get blocks at and around the location
         Block groundBlock = world.getBlockAt(x, y - 1, z);
@@ -208,7 +208,7 @@ public class RandomTeleportCommand implements CommandExecutor {
                 material != Material.LAVA &&
                 material != Material.WATER &&
                 material != Material.CACTUS &&
-                material != Material.MAGMA &&
+                material != Material.MAGMA_CREAM &&
                 !material.name().contains("PRESSURE_PLATE");
     }
 

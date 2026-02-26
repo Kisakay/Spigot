@@ -34,7 +34,7 @@ public class FurnaceCommand implements CommandExecutor {
         }
 
         Player player = (Player) sender;
-        ItemStack itemInHand = player.getInventory().getItemInMainHand();
+        ItemStack itemInHand = player.getInventory().getItemInHand();
 
         if (itemInHand == null || itemInHand.getType() == Material.AIR) {
             player.sendMessage(globalPrefix + ChatColor.RED + " You must hold an item to smelt!");
@@ -67,7 +67,7 @@ public class FurnaceCommand implements CommandExecutor {
         result.setAmount(itemInHand.getAmount());
 
         // Replace the item in player's hand
-        player.getInventory().setItemInMainHand(result);
+        player.getInventory().setItemInHand(result);
         player.sendMessage(globalPrefix + ChatColor.GREEN + " Your item has been smelted!");
 
         return true;
