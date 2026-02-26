@@ -76,8 +76,6 @@ capes:
 gold_plate_boost:
   allowed-worlds: [world]
 
-kb_enabled: true
-
 #These values multiply the normalized knockback vector.
 #The knockback vector is measured in blocks per tick
 ground_horizontal_multiplier: 0.42
