@@ -1,3 +1,5 @@
+plugin_prefix: "§2[§aPalaDrill§2] §r"
+
 rtp:
   enabled: true
   allowed-worlds:
@@ -35,7 +37,8 @@ usebug_boat_on_join:
   tick_delay: 5
 
 # Only alloweds worlds for explosion
-Only-Unallowed-Worlds-For-Explosion: [lobby, DIM10, DIM11, DIM1, DIM-1, trans2fou]
+Only-Unallowed-Worlds-For-Explosion:
+  [lobby, DIM10, DIM11, DIM1, DIM-1, trans2fou]
 #Cancel TNT and/or creeper explosions.
 Creeper-Cancel-Explosions: true
 TNT-Cancel-Explosions: true
