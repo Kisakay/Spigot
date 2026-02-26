@@ -65,6 +65,7 @@ public class KnockbackCommand implements CommandExecutor {
                      ChatColor.AQUA + "Sprint yaw factor: " + ChatColor.WHITE + this.plugin.getSprintYawFactor());
                sender.sendMessage(ChatColor.GRAY + "----------------");
                this.plugin.reloadConfig();
+               this.plugin.reloadKbConfig();
                sender.sendMessage(ChatColor.AQUA + "Knockback config reloaded!");
             } else if (args[0].equalsIgnoreCase("debugnormal")) {
                if (!(sender instanceof Player)) {
