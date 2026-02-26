@@ -2,7 +2,6 @@ package fr.paladrillspigot;
 
 import java.io.File;
 
-import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -139,7 +138,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         this.getServer().getPluginManager().registerEvents(new OnPlayerCommand(), this);
         this.getServer().getPluginManager().registerEvents(new OnPlayerChat(), this);
         this.getServer().getPluginManager().registerEvents(new OnPressurePlate(), this);
-        this.getServer().getPluginManager().registerEvents(new EventListener(this), this);
+        this.getServer().getPluginManager().registerEvents(new OnDamageKb(this), this);
     }
 
     public static PalaDrillSpigot getInstance() {

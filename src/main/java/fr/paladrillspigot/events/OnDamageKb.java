@@ -1,4 +1,4 @@
-package fr.paladrillspigot;
+package fr.paladrillspigot.events;
 
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
@@ -9,6 +9,9 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+
+import fr.paladrillspigot.Hit;
+import fr.paladrillspigot.PalaDrillSpigot;
 import fr.paladrillspigot.util.WrapperPlayServerEntityVelocity;
 import org.bukkit.Bukkit;
 import org.bukkit.enchantments.Enchantment;
@@ -19,16 +22,16 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.util.Vector;
 
-public class EventListener implements Listener {
+public class OnDamageKb implements Listener {
    private final PalaDrillSpigot plugin;
    private Map<UUID, Hit> damaged;
 
-   EventListener(PalaDrillSpigot plugin) {
+   public OnDamageKb(PalaDrillSpigot plugin) {
       this.plugin = plugin;
       this.damaged = new ConcurrentHashMap();
       ProtocolLibrary.getProtocolManager().addPacketListener(new PacketAdapter(plugin, new PacketType[]{Server.ENTITY_VELOCITY}) {
          public void onPacketSending(PacketEvent event) {
-            EventListener.this.velocityHandler(event);
+            OnDamageKb.this.velocityHandler(event);
          }
       });
       Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, new Runnable() {
@@ -38,9 +41,9 @@ public class EventListener implements Listener {
 
             while(var3.hasNext()) {
                Player p = (Player)var3.next();
-               Hit hit = (Hit)EventListener.this.damaged.get(p.getUniqueId());
+               Hit hit = (Hit)OnDamageKb.this.damaged.get(p.getUniqueId());
                if (hit != null && currTime - hit.getTime() > 1000L) {
-                  EventListener.this.damaged.remove(p.getUniqueId());
+                  OnDamageKb.this.damaged.remove(p.getUniqueId());
                }
             }
 
