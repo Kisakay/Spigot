@@ -57,7 +57,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
             webServer.start();
         }
 
-        getLogger().info("PalaDrill is so cool!");
+        getLogger().info("This plugin is so cool!");
     }
 
     @Override

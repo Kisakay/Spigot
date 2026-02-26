@@ -72,3 +72,6 @@ web-server:
 capes:
   rate-limit: 2000
   use-default: true
+
+gold_plate_boost:
+  allowed-worlds: [world]

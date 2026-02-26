@@ -1,5 +1,8 @@
 package fr.paladrillspigot.events;
 
+import java.util.List;
+
+import org.bukkit.ChatColor;
 import org.bukkit.Effect;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -11,16 +14,20 @@ import org.bukkit.util.Vector;
 
 import fr.paladrillspigot.PalaDrillSpigot;
 
-import java.util.HashMap;
-import java.util.UUID;
-
 public class OnPressurePlate implements Listener {
 
     private final PalaDrillSpigot plugin = PalaDrillSpigot.getInstance();
 
     @EventHandler
     public void onMove(PlayerMoveEvent e) {
+        List<String> allowedWorlds = plugin.config.getStringList("gold_plate_boost.allowed-worlds");
         Player player = e.getPlayer();
+
+        // Check if player's current world is allowed
+        String currentWorldName = player.getWorld().getName();
+        if (!allowedWorlds.contains(currentWorldName)) {
+            return;
+        }
 
         // IMPORTANT : évite spam inutile
         if (e.getFrom().getBlockX() == e.getTo().getBlockX()
@@ -29,9 +36,10 @@ public class OnPressurePlate implements Listener {
             return;
         }
 
-        Material blockType = player.getLocation().subtract(0, 1, 0).getBlock().getType();
+        Material blockType = player.getLocation().getBlock().getType();
 
-        if (blockType != Material.GOLD_PLATE) return;
+        if (blockType != Material.GOLD_PLATE)
+            return;
 
         // ===== BOOST =====
         Vector direction = player.getLocation().getDirection().normalize();
