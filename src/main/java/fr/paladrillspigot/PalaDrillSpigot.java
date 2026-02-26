@@ -130,6 +130,17 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         getCommand("knockback").setExecutor(new KnockbackCommand());
     }
 
+    public void reloadKbConfig() {
+        this.kbEnabled = this.getConfig().getBoolean("enabled");
+        this.groundHorizMultiplier = this.getConfig().getDouble("ground_horizontal_multiplier");
+        this.groundVertMultiplier = this.getConfig().getDouble("ground_vertical_multiplier");
+        this.airHorizMultiplier = this.getConfig().getDouble("air_horizontal_multiplier");
+        this.airVertMultiplier = this.getConfig().getDouble("air_vertical_multiplier");
+        this.sprintMultiplierHoriz = this.getConfig().getDouble("sprint_multiplier_horizontal");
+        this.sprintMultiplierVert = this.getConfig().getDouble("sprint_multiplier_vertical");
+        this.sprintYawFactor = this.getConfig().getDouble("sprint_yaw_factor");
+    }
+
     private void registerEvents() {
         this.getServer().getPluginManager().registerEvents(new OnExplode(), this);
         this.getServer().getPluginManager().registerEvents(new OnDamage(), this);
