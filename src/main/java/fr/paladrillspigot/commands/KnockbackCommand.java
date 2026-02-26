@@ -46,6 +46,25 @@ public class KnockbackCommand implements CommandExecutor {
                sender.sendMessage(ChatColor.AQUA + "Custom knockback disabled!");
             } else if (args[0].equalsIgnoreCase("reload")) {
                this.plugin.reloadConfig();
+
+               sender.sendMessage(ChatColor.AQUA + "Knockback config reloaded!");
+               sender.sendMessage(ChatColor.GRAY + "----------------");
+               sender.sendMessage(
+                     ChatColor.AQUA + "Ground horizontal: " + ChatColor.WHITE + this.plugin.getGroundHorizMultiplier());
+               sender.sendMessage(
+                     ChatColor.AQUA + "Ground vertical:   " + ChatColor.WHITE + this.plugin.getGroundVertMultiplier());
+               sender.sendMessage(
+                     ChatColor.AQUA + "Air horizontal:    " + ChatColor.WHITE + this.plugin.getAirHorizMultiplier());
+               sender.sendMessage(
+                     ChatColor.AQUA + "Air vertical:      " + ChatColor.WHITE + this.plugin.getAirVertMultiplier());
+               sender.sendMessage(
+                     ChatColor.AQUA + "Sprint horiz mult: " + ChatColor.WHITE + this.plugin.getSprintMultiplierHoriz());
+               sender.sendMessage(
+                     ChatColor.AQUA + "Sprint vert mult:  " + ChatColor.WHITE + this.plugin.getSprintMultiplierVert());
+               sender.sendMessage(
+                     ChatColor.AQUA + "Sprint yaw factor: " + ChatColor.WHITE + this.plugin.getSprintYawFactor());
+               sender.sendMessage(ChatColor.GRAY + "----------------");
+               this.plugin.reloadConfig();
                sender.sendMessage(ChatColor.AQUA + "Knockback config reloaded!");
             } else if (args[0].equalsIgnoreCase("debugnormal")) {
                if (!(sender instanceof Player)) {
