@@ -131,7 +131,9 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     }
 
     public void reloadKbConfig() {
-        this.kbEnabled = this.getConfig().getBoolean("enabled");
+        this.reloadConfig();
+
+        this.kbEnabled = this.getConfig().getBoolean("kb_enabled");
         this.groundHorizMultiplier = this.getConfig().getDouble("ground_horizontal_multiplier");
         this.groundVertMultiplier = this.getConfig().getDouble("ground_vertical_multiplier");
         this.airHorizMultiplier = this.getConfig().getDouble("air_horizontal_multiplier");
@@ -170,6 +172,14 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
 
     public void setGroundHorizMultiplier(double groundHorizMultiplier) {
         this.groundHorizMultiplier = groundHorizMultiplier;
+    }
+
+    public void setKbEnabled(boolean enabled) {
+        this.kbEnabled = enabled;
+    }
+
+    public boolean isKbEnabled() {
+        return this.kbEnabled;
     }
 
     public double getGroundVertMultiplier() {

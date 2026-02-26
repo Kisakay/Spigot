@@ -21,8 +21,6 @@ public class KnockbackCommand implements CommandExecutor {
       sender.sendMessage(ChatColor.GRAY + "----------------");
       sender.sendMessage(ChatColor.AQUA + "Reload knockback from config:");
       sender.sendMessage(ChatColor.DARK_AQUA + "/knockback reload");
-      sender.sendMessage(ChatColor.AQUA + "Toggle custom knockback:");
-      sender.sendMessage(ChatColor.DARK_AQUA + "/knockback <on/off>");
    }
 
    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
@@ -38,18 +36,14 @@ public class KnockbackCommand implements CommandExecutor {
          }
 
          if (args.length == 1) {
-            if (args[0].equalsIgnoreCase("on")) {
-               this.plugin.setKbEnabled(true);
-               sender.sendMessage(ChatColor.AQUA + "Custom knockback enabled!");
-            } else if (args[0].equalsIgnoreCase("off")) {
-               this.plugin.setKbEnabled(false);
-               sender.sendMessage(ChatColor.AQUA + "Custom knockback disabled!");
-            } else if (args[0].equalsIgnoreCase("reload")) {
-               this.plugin.reloadConfig();
+            if (args[0].equalsIgnoreCase("reload")) {
                this.plugin.reloadKbConfig();
 
                sender.sendMessage(ChatColor.AQUA + "Knockback config reloaded!");
                sender.sendMessage(ChatColor.GRAY + "----------------");
+               sender.sendMessage(
+                     ChatColor.AQUA + "Custom configuration enabled: " + ChatColor.WHITE + this.plugin.isKbEnabled());
+
                sender.sendMessage(
                      ChatColor.AQUA + "Ground horizontal: " + ChatColor.WHITE + this.plugin.getGroundHorizMultiplier());
                sender.sendMessage(
