@@ -172,14 +172,6 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         this.groundHorizMultiplier = groundHorizMultiplier;
     }
 
-    public void setKbEnabled(boolean enabled) {
-        this.kbEnabled = enabled;
-    }
-
-    public boolean isKbEnabled() {
-        return this.kbEnabled;
-    }
-
     public double getGroundVertMultiplier() {
         return this.groundVertMultiplier;
     }
