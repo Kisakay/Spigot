@@ -126,3 +126,4 @@ server/crash-reports
 !server/server.jar
 
 old.server
+!ProtocolLib_4.8.0.jar

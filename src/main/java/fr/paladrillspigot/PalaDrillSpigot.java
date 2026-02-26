@@ -18,6 +18,15 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     private CapeWebServer webServer;
     private File capesFolder;
 
+    private double groundHorizMultiplier;
+    private double groundVertMultiplier;
+    private double airHorizMultiplier;
+    private double airVertMultiplier;
+    private boolean kbEnabled;
+    private double sprintMultiplierHoriz;
+    private double sprintMultiplierVert;
+    private double sprintYawFactor;
+
     @Override
     public void onEnable() {
         this.config = this.getConfig();
@@ -56,6 +65,15 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
             webServer = new CapeWebServer(this, port, apiKey);
             webServer.start();
         }
+
+        this.kbEnabled = this.getConfig().getBoolean("enabled");
+        this.groundHorizMultiplier = this.getConfig().getDouble("ground_horizontal_multiplier");
+        this.groundVertMultiplier = this.getConfig().getDouble("ground_vertical_multiplier");
+        this.airHorizMultiplier = this.getConfig().getDouble("air_horizontal_multiplier");
+        this.airVertMultiplier = this.getConfig().getDouble("air_vertical_multiplier");
+        this.sprintMultiplierHoriz = this.getConfig().getDouble("sprint_multiplier_horizontal");
+        this.sprintMultiplierVert = this.getConfig().getDouble("sprint_multiplier_vertical");
+        this.sprintYawFactor = this.getConfig().getDouble("sprint_yaw_factor");
 
         getLogger().info("This plugin is so cool!");
     }
@@ -109,6 +127,7 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         getCommand("killhostile").setExecutor(new KillHostile());
         getCommand("up").setExecutor(new UpCommand());
         getCommand("down").setExecutor(new DownCommand());
+        getCommand("knockback").setExecutor(new KnockbackCommand());
     }
 
     private void registerEvents() {
@@ -131,5 +150,69 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
 
     public File getCapesFolder() {
         return capesFolder;
+    }
+
+    public double getGroundHorizMultiplier() {
+        return this.groundHorizMultiplier;
+    }
+
+    public void setGroundHorizMultiplier(double groundHorizMultiplier) {
+        this.groundHorizMultiplier = groundHorizMultiplier;
+    }
+
+    public void setKbEnabled(boolean enabled) {
+        this.kbEnabled = enabled;
+    }
+
+    public boolean isKbEnabled() {
+        return this.kbEnabled;
+    }
+
+    public double getGroundVertMultiplier() {
+        return this.groundVertMultiplier;
+    }
+
+    public void setGroundVertMultiplier(double groundVertMultiplier) {
+        this.groundVertMultiplier = groundVertMultiplier;
+    }
+
+    public double getSprintMultiplierHoriz() {
+        return this.sprintMultiplierHoriz;
+    }
+
+    public void setSprintMultiplierHoriz(double sprintMultiplierHoriz) {
+        this.sprintMultiplierHoriz = sprintMultiplierHoriz;
+    }
+
+    public double getSprintMultiplierVert() {
+        return this.sprintMultiplierVert;
+    }
+
+    public void setSprintMultiplierVert(double sprintMultiplierVert) {
+        this.sprintMultiplierVert = sprintMultiplierVert;
+    }
+
+    public double getAirHorizMultiplier() {
+        return this.airHorizMultiplier;
+    }
+
+    public void setAirHorizMultiplier(double airHorizMultiplier) {
+        this.airHorizMultiplier = airHorizMultiplier;
+    }
+
+    public double getAirVertMultiplier() {
+        return this.airVertMultiplier;
+    }
+
+    public void setAirVertMultiplier(double airVertMultiplier) {
+        this.airVertMultiplier = airVertMultiplier;
+    }
+
+    public double getSprintYawFactor() {
+        return this.sprintYawFactor;
+    }
+
+    public void setSprintYawFactor(double sprintYawFactor) {
+        this.sprintYawFactor = sprintYawFactor;
     }
 }

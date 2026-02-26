@@ -148,7 +148,10 @@ commands:
     usage: /<command>
     permission: paladrillspigot.killhostile
     aliases: [kh, killhostiles, clearmobs, clearmob, killmobs, killmob]
-
+  knockback:
+    description: Edit knockback
+    usage: /<command>
+    
 permissions:
   paladrillspigot.warp.*:
     description: Grants all warp permissions
