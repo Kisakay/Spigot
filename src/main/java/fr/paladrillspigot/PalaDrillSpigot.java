@@ -8,6 +8,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import fr.paladrillspigot.commands.*;
 import fr.paladrillspigot.events.*;
+import fr.paladrillspigot.util.*;
 
 public final class PalaDrillSpigot extends JavaPlugin implements Listener {
     private static PalaDrillSpigot instance;
@@ -76,6 +77,8 @@ public final class PalaDrillSpigot extends JavaPlugin implements Listener {
         this.sprintYawFactor = this.getConfig().getDouble("sprint_yaw_factor");
 
         getLogger().info("This plugin is so cool!");
+
+        new HealthDisplay(this);
     }
 
     @Override
